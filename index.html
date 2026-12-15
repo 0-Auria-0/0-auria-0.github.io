@@ -44,7 +44,8 @@ a{color:inherit}
 .js .in .st{opacity:1;transform:none}
 .wait .hi{animation-play-state:paused}
 .opening{position:fixed;inset:0;z-index:100;background:#171214;color:#f3e9e6;display:grid;place-items:center;text-align:center;padding:24px;clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.75,0,.2,1)}
-.opening.out{clip-path:inset(0 0 100% 0)}
+.opening.out{clip-path:inset(0 0 100% 0);pointer-events:none}
+.opening[hidden]{display:none}
 .opening .ph{position:relative;width:150px;height:150px;margin:0 auto 30px}
 .opening .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;animation:pop 1s .15s cubic-bezier(.2,.8,.2,1) both}
 .opening .ph svg{position:absolute;left:-16px;top:-16px;width:182px;height:182px;transform:rotate(-90deg)}
@@ -59,7 +60,7 @@ a{color:inherit}
 @keyframes pop{from{opacity:0;transform:scale(.55)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes grow{to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.hi,.hi.ring,.js .st,.js .rv h2,.js .case .shots,.js .case .frame.b2,.js .case .txt{opacity:1!important;transform:none!important;clip-path:none!important}.opening,.blob{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.hi,.hi.ring,.js .st,.js .rv h2,.js .case .shots,.js .case .txt{opacity:1!important;transform:none!important;clip-path:none!important}.opening,.blob{display:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -214,8 +215,6 @@ a{color:inherit}
 .js .case.in .shots{opacity:1;transform:none}
 @media(max-width:860px){.js .case .shots,.js .case.alt .shots{transform:translateY(40px)}.js .case.in .shots{transform:none}}
 html{overflow-x:clip}
-.js .case .frame.b2{opacity:0;translate:0 40px;transition:opacity .8s .55s,translate .9s .55s cubic-bezier(.2,.7,.2,1)}
-.js .case.in .frame.b2{opacity:1;translate:0 0}
 .js .case .txt{opacity:0;transform:translateY(30px);transition:opacity .8s .2s,transform .9s .2s cubic-bezier(.2,.7,.2,1)}
 .js .case.in .txt{opacity:1;transform:none}
 .shots>.frame:first-child{transition:transform .5s ease-out;will-change:transform}
@@ -225,7 +224,11 @@ html{overflow-x:clip}
 .frame i{display:flex;gap:6px;padding:9px 12px;background:#f1ebe7}
 .frame i b{width:9px;height:9px;border-radius:50%;background:#d9ccc2}
 .frame img,.frame svg{display:block;width:100%;height:auto}
-.frame.b2{position:absolute;width:46%;right:-14px;bottom:-22px}
+.sw{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.sw button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #00000022;background:#ffffffaa;color:#1a1416;font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.sw button[aria-pressed=true]{background:#1a1416;color:#fff;border-color:#1a1416}
+.case .shots[style*="2b2627"] .sw button{background:#ffffff1a;color:#f3e9e6;border-color:#ffffff40}.case .shots[style*="2b2627"] .sw button[aria-pressed=true]{background:#f3e9e6;color:#1a1416}
+.frame img{transition:opacity .35s}
 .case .meta{font-size:14px;color:var(--wine);font-weight:600}
 .case h3{font-size:clamp(34px,4vw,48px);margin:6px 0 12px}
 .case .sum{margin:0 0 18px;font-size:17.5px}
@@ -241,7 +244,7 @@ html{overflow-x:clip}
 .small a:hover{border-color:var(--ink)}
 .small b{display:block;font:600 19px/1.2 Lora,serif;margin-bottom:4px}
 .small span{font-size:15px;color:var(--soft)}
-@media(max-width:860px){.case{grid-template-columns:1fr}.case.alt .shots{order:0}.frame.b2{display:none}.steps div{grid-template-columns:1fr;gap:2px}.small{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.case{grid-template-columns:1fr}.case.alt .shots{order:0}.steps div{grid-template-columns:1fr;gap:2px}.small{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.small{grid-template-columns:1fr}}
 </style>
 <section class="band work" id="projetos">
@@ -357,13 +360,13 @@ const L=x=>x&&typeof x==='object'&&!Array.isArray(x)?(x[lang]||x.pt):x;
 const $=id=>document.getElementById(id);
 const nutri='<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#fff"/><text x="16" y="30" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#b4461b">NutriEscola · Cantina</text><g font-family="Hanken Grotesk,sans-serif" font-size="11" fill="#3a2f33"><rect x="16" y="46" width="268" height="36" rx="9" fill="#fff3ea"/><circle cx="36" cy="64" r="9" fill="#8fd1ae"/><text x="54" y="68">Suco natural</text><rect x="236" y="56" width="36" height="16" rx="8" fill="#b4461b"/><rect x="16" y="90" width="268" height="36" rx="9" fill="#fff3ea"/><circle cx="36" cy="108" r="9" fill="#e2b35f"/><text x="54" y="112">Pão de queijo</text><rect x="236" y="100" width="36" height="16" rx="8" fill="#b4461b"/><rect x="16" y="134" width="268" height="36" rx="9" fill="#fff3ea"/><circle cx="36" cy="152" r="9" fill="#f2a1b4"/><text x="54" y="156">Salada de frutas</text><rect x="236" y="144" width="36" height="16" rx="8" fill="#b4461b"/></g></svg>';
 const P=[
- {img:'partilha',c:'#cfe3d7',m:{pt:'Front-end · Individual · Publicado',en:'Front-end · Solo · Live'},t:'Partilha',s:{pt:'Plataforma para ONGs, abrigos e instituições organizarem campanhas de doação de alimentos.',en:'A platform for NGOs, shelters and charities to run food donation campaigns.'},
+ {img:'partilha',sc:[{pt:'Campanhas',en:'Campaigns'},{pt:'Início',en:'Home'}],c:'#cfe3d7',m:{pt:'Front-end · Individual · Publicado',en:'Front-end · Solo · Live'},t:'Partilha',s:{pt:'Plataforma para ONGs, abrigos e instituições organizarem campanhas de doação de alimentos.',en:'A platform for NGOs, shelters and charities to run food donation campaigns.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'As instituições recebiam doações sem saber o que chegaria, em que quantidade e com que validade.',en:'Charities received donations without knowing what would arrive, how much, or when it expired.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Modelei o banco PostgreSQL (5 tabelas), implementei o login com Supabase Auth, criei um gatilho que gera o perfil no cadastro e regras de segurança (RLS) que separam doador e administrador.',en:'I modeled the PostgreSQL database (5 tables), built login with Supabase Auth, wrote a trigger that creates the profile on sign-up, and added security rules (RLS) that separate donors from admins.'}],[{pt:'Resultado',en:'Result'},{pt:'No ar na Vercel: o doador registra item, quantidade e validade, e a coordenação confirma cada entrega.',en:'Live on Vercel: donors log item, quantity and expiry date, and coordinators confirm each delivery.'}]],
   tg:['React','Vite','Supabase','PostgreSQL','TanStack Query','Vercel'],l:[[{pt:'Abrir o site',en:'Open the site'},'https://partilha-doacoes.vercel.app',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/partilha-doacoes']]},
- {img:'semijoias',c:'#efdcb8',m:{pt:'Sistema de gestão · Publicado',en:'Management system · Live'},t:{pt:'Sistema Semijoias',en:'Semijoias System'},s:{pt:'Sistema completo para revendedoras de semijoias, pensado para ser vendido como assinatura.',en:'A complete system for jewelry resellers, designed to be sold as a subscription.'},
+ {img:'semijoias',sc:[{pt:'Painel',en:'Dashboard'},{pt:'Peças e estoque',en:'Products and stock'}],c:'#efdcb8',m:{pt:'Sistema de gestão · Publicado',en:'Management system · Live'},t:{pt:'Sistema Semijoias',en:'Semijoias System'},s:{pt:'Sistema completo para revendedoras de semijoias, pensado para ser vendido como assinatura.',en:'A complete system for jewelry resellers, designed to be sold as a subscription.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'Revendedoras controlavam vendas, fiado, estoque e garantias no caderno, sem visão do mês.',en:'Resellers tracked sales, store credit, stock and warranties in notebooks, with no monthly overview.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Desenvolvi vendas com leitor de código de barras, estoque com margem de lucro, fiado com cobrança pelo WhatsApp, cartões de garantia, catálogo online com carrinho, perfis de ajudante com permissões e app instalável no celular.',en:'Sales with a barcode scanner, stock with profit margin, store credit with WhatsApp reminders, warranty cards, an online catalog with a cart, helper roles with permissions and an installable mobile app.'}],[{pt:'Resultado',en:'Result'},{pt:'No ar na Cloudflare, com uma conta separada para cada cliente, teste grátis de 30 dias e um painel administrativo para gerenciar as assinaturas.',en:'Live on Cloudflare, with a separate account for each customer, a 30-day free trial and an admin panel to manage subscriptions.'}]],
   tg:['TypeScript','React','TanStack Start','Supabase','PostgreSQL','Cloudflare'],ph:{pt:'Telas da primeira versão, com dados de exemplo.',en:'Screens from the first version, with sample data.'},l:[[{pt:'Abrir o site',en:'Open the site'},'https://sistema-semijoias.pbret.workers.dev',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/professional-website-refresh']]},
- {img:'noe',c:'#2b2627',dev:1,stage:{pt:'Usando no dia a dia, falta publicar a vitrine para clientes',en:'In daily use; the customer storefront is next'},m:{pt:'Projeto próprio · Meu negócio',en:'Own project · My business'},t:'Nó e Artes',s:{pt:'O sistema de gestão do meu ateliê de crochê sob encomenda, pensado a partir da minha rotina real.',en:'The management system for my made-to-order crochet studio, designed around my real routine.'},
+ {img:'noe',sc:[{pt:'Painel',en:'Dashboard'},{pt:'Pedidos',en:'Orders'}],c:'#2b2627',dev:1,stage:{pt:'Usando no dia a dia, falta publicar a vitrine para clientes',en:'In daily use; the customer storefront is next'},m:{pt:'Projeto próprio · Meu negócio',en:'Own project · My business'},t:'Nó e Artes',s:{pt:'O sistema de gestão do meu ateliê de crochê sob encomenda, pensado a partir da minha rotina real.',en:'The management system for my made-to-order crochet studio, designed around my real routine.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'Pedidos, prazos, preços e materiais ficavam espalhados entre caderno e conversas de WhatsApp.',en:'Orders, deadlines, prices and materials were scattered across notebooks and chats.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Desenvolvi o quadro de pedidos por etapa, a calculadora de preço, as receitas, o estoque de fios e o painel do mês. Dois recursos usam IA: a análise das referências que as clientes mandam e uma pesquisa semanal de tendências.',en:'An order board by stage, a price calculator, patterns, yarn stock and a monthly dashboard. It has two AI features: analyzing customer references and a weekly trend search.'}],[{pt:'Resultado',en:'Result'},{pt:'Já uso no dia a dia para aceitar pedidos com prazo realista e preço justo. Ainda não está publicado.',en:'I already use it daily to accept orders with realistic deadlines and fair prices. Not published yet.'}]],
   n:{pt:'Mostro funcionando na entrevista.',en:'I can demo it live in an interview.'},tg:['HTML','CSS','JavaScript'],l:[]},
  {svg:1,dev:1,stage:{pt:'Primeira etapa entregue, validação com a escola na próxima',en:'First stage delivered; school validation is next'},c:'#f6d2bd',m:{pt:'Laboratório de Soluções Tecnológicas II · Em equipe',en:'Technology Solutions Lab II · Team project'},t:'NutriEscola',s:{pt:'Sistema de alimentação escolar. Minha equipe desenvolveu o módulo Cantina.',en:'A school meals system. My team built the Cafeteria module.'},
@@ -382,8 +385,8 @@ function observe(){
  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
  els.forEach(e=>io.observe(e));
 }
-const devl={pt:'Em desenvolvimento',en:'In progress'},stl={pt:'Etapa atual',en:'Current stage'};
-const card=(p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div class="txt">'+(p.dev?'<span class="badge">'+L(devl)+'</span>':'')+'<div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3>'+(p.dev?'<p class="prog"><b>'+L(stl)+':</b> '+L(p.stage)+'</p>':'')+'<p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>';
+const swl={pt:'Escolher tela',en:'Choose screen'};const devl={pt:'Em desenvolvimento',en:'In progress'},stl={pt:'Etapa atual',en:'Current stage'};
+const card=(p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+'<div class="sw" role="group" aria-label="'+L(swl)+'">'+p.sc.map((t,k)=>'<button type="button" data-n="'+(k+1)+'" aria-pressed="'+(k===0)+'">'+L(t)+'</button>').join('')+'</div>')+'</div><div class="txt">'+(p.dev?'<span class="badge">'+L(devl)+'</span>':'')+'<div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3>'+(p.dev?'<p class="prog"><b>'+L(stl)+':</b> '+L(p.stage)+'</p>':'')+'<p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>';
 function cases(){
  $('cases').innerHTML=P.filter(p=>!p.dev).map(card).join('');
  $('dev').innerHTML=P.filter(p=>p.dev).map(card).join('');
@@ -444,6 +447,7 @@ if(FINE&&!RM){
  document.addEventListener('pointerout',e=>{const s=e.target.closest&&e.target.closest('.shots');if(s&&!s.contains(e.relatedTarget))s.firstElementChild.style.transform=''});
  const noe=$('no-e-artes');noe.addEventListener('pointermove',e=>{const r=noe.getBoundingClientRect();noe.style.setProperty('--sx',(e.clientX-r.left)+'px');noe.style.setProperty('--sy',(e.clientY-r.top)+'px')});
 }
+document.addEventListener('click',e=>{const b=e.target.closest('.sw button');if(!b)return;const sh=b.closest('.shots'),img=sh.querySelector('.frame img');const n=b.dataset.n;img.style.opacity=0;setTimeout(()=>{img.src=img.src.replace(/-\d\.jpg$/,'-'+n+'.jpg');img.onload=()=>img.style.opacity=1},200);sh.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
 paint();
 }
 </script>
