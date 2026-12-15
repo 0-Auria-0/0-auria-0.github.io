@@ -37,7 +37,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--wine);outline-offset:3px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.hi,.hi.ring{opacity:1!important;transform:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -73,7 +73,7 @@ a{color:inherit}
 
 <main>
 <style>
-.hero{min-height:calc(100svh - 69px);display:grid;place-items:center;text-align:center;padding-block:clamp(40px,6vw,72px);background:radial-gradient(ellipse 70% 55% at 50% 38%,var(--blush),transparent 70%)}
+.hero{min-height:calc(100svh - 69px);display:grid;place-items:center;text-align:center;padding-block:clamp(40px,6vw,72px);padding-inline:max(5vw,18px);background:radial-gradient(ellipse 70% 55% at 50% 38%,var(--blush),transparent 70%)}
 .hero .label{font-size:15px;font-weight:600;color:var(--gold);margin:0 0 50px;letter-spacing:.04em}
 .ring{position:relative;width:clamp(190px,24vw,260px);aspect-ratio:1;margin:0 auto}
 .ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid var(--gold);opacity:.7}
