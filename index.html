@@ -92,7 +92,7 @@ a{color:inherit}
     <div class="ring hi d2"><img src="img/paula-brasil.jpg" alt="Foto de Paula Brêtas" width="800" height="800"></div>
     <p class="hello hi d3">Muito prazer,</p>
     <h1 class="hi d4">sou a Paula</h1>
-    <p class="role hi d5">Estudante de Sistemas de Informação · Desenvolvedora web</p>
+    <p class="role hi d5">Desenvolvedora Full Stack · Estudante de Sistemas de Informação</p>
     <p class="intro hi d5">Eu crio sistemas web completos, do banco de dados à tela, para problemas de gente de verdade.</p>
     <div class="acts hi d6"><a class="btn f" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Entrar em contato</a></div>
     <a class="down hi" href="#sobre" aria-label="Descer para Quem sou eu">↓</a>
@@ -110,23 +110,25 @@ a{color:inherit}
 .flow span{color:var(--soft);font-size:16px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);margin-top:clamp(48px,7vw,88px)}
 .cols h3{font-size:30px;margin-bottom:14px}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}
-.rows li:last-child{border-bottom:1px solid var(--line)}
-.rows b{font-weight:600}
-.rows em{font-style:normal;font-size:14px;color:var(--wine);font-weight:600}
-.rows p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15.5px}
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin-top:clamp(48px,7vw,88px)}
-.skills h3{font:700 15px "Hanken Grotesk",sans-serif;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
-.skills p{margin:0;color:var(--soft);font-size:16px}
-@media(max-width:860px){.about .top2,.cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div{padding-bottom:16px}.skills{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.skills{grid-template-columns:1fr}}
+.cards{display:grid;gap:12px}
+.cd{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--paper2)}
+.cd .h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.cd b{font:600 19px/1.25 Lora,serif}
+.cd em{font-style:normal;font-size:13.5px;color:var(--wine);font-weight:600;white-space:nowrap}
+.cd small{display:block;color:var(--soft);font-size:14.5px;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13.5px;padding:4px 11px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.skh{font-size:30px;margin:clamp(48px,7vw,88px) 0 14px}
+.sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sk .cd b{display:block;margin-bottom:10px}
+@media(max-width:860px){.about .top2,.cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div{padding-bottom:16px}.sk{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.sk{grid-template-columns:1fr}}
 </style>
 <section class="band about" id="sobre">
   <div class="wrap">
     <div class="top2 rv">
       <div><p class="kick">Quem sou eu</p><p class="quote">Gosto de transformar <em>problemas reais</em> em sistemas que funcionam.</p></div>
-      <p class="lead">Sou a Paula, estudante do 5º período de Sistemas de Informação na Univale, em Governador Valadares, e já trabalho com desenvolvimento de sites. Procuro um estágio para crescer com um time de verdade.</p>
+      <p class="lead">Desenvolvedora full stack e estudante do 5º período de Sistemas de Informação na Univale, em Governador Valadares. Procuro um estágio para crescer com um time de verdade.</p>
     </div>
     <div class="flow rv">
       <div><b>Entender</b><span>Converso com quem vai usar e descubro o problema antes de abrir o editor.</span></div>
@@ -134,27 +136,10 @@ a{color:inherit}
       <div><b>Construir</b><span>Faço a API e a interface, testo no computador e no celular e publico.</span></div>
     </div>
     <div class="cols">
-      <div class="rv"><h3>Experiência</h3><ul class="rows">
-        <li><b>Desenvolvimento de sites</b><em>Atual</em><p>Crio e mantenho sites e sistemas web.</p></li>
-        <li><b>Operadora de caixa · Ômega Jóias</b><em>Desde nov 2023</em><p>Abertura e fechamento de caixa, controle de valores, atendimento ao cliente e organização da loja com a equipe.</p></li>
-        <li><b>Aprendiz de assistente administrativo · TV Leste</b><em>Mar a ago 2025</em><p>Recepção e atendimento ao público, controle de entrada e saída, arquivamento e digitalização de documentos e atendimento telefônico.</p></li>
-        <li><b>Fundadora da Nó e Artes</b><em>Empreendedora</em><p>Negócio próprio de crochê sob encomenda, com sistema de gestão feito por mim.</p></li>
-      </ul></div>
-      <div class="rv"><h3>Formação</h3><ul class="rows">
-        <li><b>Bacharelado em Sistemas de Informação</b><em>5º período</em><p>Univale, modalidade híbrida. Banco de dados, lógica de programação, algoritmos, redes de computadores, engenharia de software e front-end.</p></li>
-        <li><b>Scrum Master no NutriEscola</b><em>Univale</em><p>Conduzo o quadro, as entregas e o ritmo da equipe no Laboratório de Soluções Tecnológicas II.</p></li>
-        <li><b>Tecnologia e Informática Avançada</b><em>Via Certa · 2024</em><p>Windows, Word, PowerPoint, Excel básico e avançado, Power BI e manutenção de computadores.</p></li>
-        <li><b>Marketing, vendas e empreendedorismo</b><em>Cefop · 2023</em><p>Marketing pessoal, telemarketing e vendas, propaganda e marketing, empreendedorismo.</p></li>
-      </ul></div>
+      <div class="rv"><h3>Experiência</h3><div class="cards" id="exp"></div></div>
+      <div class="rv"><h3>Formação</h3><div class="cards" id="edu"></div></div>
     </div>
-    <div class="skills rv">
-      <div><h3>Front-end</h3><p>React, Vite, TanStack Query e Router, Tailwind CSS, HTML e CSS</p></div>
-      <div><h3>Back-end</h3><p>Node.js, Express, TypeScript, C# com .NET e Windows Forms</p></div>
-      <div><h3>Dados</h3><p>PostgreSQL, MySQL, Supabase, Neon, Drizzle ORM e políticas RLS</p></div>
-      <div><h3>Ferramentas</h3><p>Git e GitHub, Vercel, Netlify e Scrum</p></div>
-      <div><h3>Suporte e escritório</h3><p>Windows, Pacote Office, Excel avançado, Power BI e manutenção de computadores</p></div>
-      <div><h3>Pessoas</h3><p>Atendimento ao cliente, trabalho em equipe, organização e ensino de informática básica</p></div>
-    </div>
+    <div class="rv"><h3 class="skh">Competências</h3><div class="sk" id="sk"></div></div>
   </div>
 </section>
 
@@ -273,11 +258,11 @@ a{color:inherit}
 {
 const EN={"Início":"Home","Quem sou eu":"About me","Projetos":"Projects","Contato":"Contact",
 "Portfólio de Paula Brêtas":"Paula Brêtas · Portfolio","Muito prazer,":"Nice to meet you,","sou a Paula":"I'm Paula",
-"Estudante de Sistemas de Informação · Desenvolvedora web":"Information Systems student · Web developer",
+"Desenvolvedora Full Stack · Estudante de Sistemas de Informação":"Full Stack Developer · Information Systems student","Competências":"Skills",
 "Eu crio sistemas web completos, do banco de dados à tela, para problemas de gente de verdade.":"I build complete web systems, from the database to the screen, for real people's problems.",
 "Ver projetos":"See projects","Entrar em contato":"Get in touch",
 "Gosto de transformar":"I like turning","problemas reais":"real problems","em sistemas que funcionam.":"into systems that work.",
-"Sou a Paula, estudante do 5º período de Sistemas de Informação na Univale, em Governador Valadares, e já trabalho com desenvolvimento de sites. Procuro um estágio para crescer com um time de verdade.":"I'm Paula, a fifth-semester Information Systems student at Univale, in Governador Valadares, Brazil, and I already work in web development. I'm looking for an internship to grow with a real team.",
+"Desenvolvedora full stack e estudante do 5º período de Sistemas de Informação na Univale, em Governador Valadares. Procuro um estágio para crescer com um time de verdade.":"I'm Paula, a fifth-semester Information Systems student at Univale, in Governador Valadares, Brazil, and I already work in web development. I'm looking for an internship to grow with a real team.",
 "Entender":"Understand","Converso com quem vai usar e descubro o problema antes de abrir o editor.":"I talk to the people who will use it and find the problem before opening the editor.",
 "Modelar":"Model","Desenho o banco de dados e decido quem pode ver e alterar cada informação.":"I design the database and decide who can see and change each piece of data.",
 "Construir":"Build","Faço a API e a interface, testo no computador e no celular e publico.":"I build the API and the interface, test on desktop and mobile, and ship it.",
@@ -336,6 +321,20 @@ function cases(){
  $('dev').innerHTML=P.filter(p=>p.dev).map(card).join('');
  $('small').innerHTML=S.map(([t,d,r])=>'<a href="https://github.com/0-Auria-0/'+r+'"><b>'+L(t)+'</b><span>'+L(d)+'</span></a>').join('');
 }
+const E=[
+ [{pt:'Desenvolvedora Full Stack',en:'Full Stack Developer'},{pt:'Projetos próprios',en:'Own projects'},{pt:'Atual',en:'Current'},[{pt:'Front-end e back-end',en:'Front-end and back-end'},{pt:'Banco de dados',en:'Databases'},{pt:'Sistemas publicados',en:'Live systems'}]],
+ [{pt:'Operadora de caixa',en:'Cashier'},'Ômega Jóias',{pt:'Desde nov 2023',en:'Since Nov 2023'},[{pt:'Controle de caixa',en:'Cash control'},{pt:'Atendimento',en:'Customer service'},{pt:'Trabalho em equipe',en:'Teamwork'}]],
+ [{pt:'Aprendiz administrativa',en:'Admin apprentice'},'TV Leste',{pt:'Mar a ago 2025',en:'Mar to Aug 2025'},[{pt:'Recepção',en:'Front desk'},{pt:'Arquivo de documentos',en:'Document filing'},{pt:'Atendimento telefônico',en:'Phone support'}]],
+ [{pt:'Fundadora',en:'Founder'},'Nó e Artes',{pt:'Negócio próprio',en:'Own business'},[{pt:'Gestão de pedidos',en:'Order management'},{pt:'Precificação',en:'Pricing'},{pt:'Sistema próprio',en:'Own system'}]]];
+const F=[
+ [{pt:'Sistemas de Informação',en:'Information Systems'},{pt:'Univale · Bacharelado, híbrido',en:'Univale · Bachelor, hybrid'},{pt:'5º período',en:'5th semester'},[{pt:'Banco de dados',en:'Databases'},{pt:'Algoritmos',en:'Algorithms'},{pt:'Redes',en:'Networks'},{pt:'Engenharia de software',en:'Software engineering'}]],
+ [{pt:'Scrum Master',en:'Scrum Master'},{pt:'NutriEscola · Univale',en:'NutriEscola · Univale'},{pt:'Em equipe',en:'Team'},[{pt:'Scrum',en:'Scrum'},{pt:'Requisitos',en:'Requirements'},{pt:'Liderança',en:'Leadership'}]],
+ [{pt:'Informática Avançada',en:'Advanced IT'},'Via Certa',{pt:'2024',en:'2024'},[{pt:'Excel avançado',en:'Advanced Excel'},'Power BI',{pt:'Manutenção de PCs',en:'PC maintenance'}]],
+ [{pt:'Marketing e vendas',en:'Marketing and sales'},'Cefop',{pt:'2023',en:'2023'},[{pt:'Vendas',en:'Sales'},'Marketing',{pt:'Empreendedorismo',en:'Entrepreneurship'}]]];
+const K=[['Front-end',['React','Vite','TanStack','Tailwind CSS','HTML','CSS']],['Back-end',['Node.js','Express','TypeScript','C# .NET']],[{pt:'Dados',en:'Data'},['PostgreSQL','MySQL','Supabase','Drizzle ORM','RLS']],[{pt:'Ferramentas',en:'Tools'},['Git','GitHub','Vercel','Cloudflare','Scrum']],[{pt:'Suporte e escritório',en:'Support and office'},['Windows',{pt:'Pacote Office',en:'MS Office'},{pt:'Excel avançado',en:'Advanced Excel'},'Power BI',{pt:'Manutenção de PCs',en:'PC maintenance'}]],[{pt:'Pessoas',en:'People'},[{pt:'Atendimento',en:'Customer service'},{pt:'Trabalho em equipe',en:'Teamwork'},{pt:'Organização',en:'Organization'},{pt:'Ensino de informática',en:'Teaching IT basics'}]]];
+const chips=a=>'<div class="chips">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
+const cd=([t,w,d,c])=>'<div class="cd"><div class="h"><b>'+L(t)+'</b><em>'+L(d)+'</em></div><small>'+L(w)+'</small>'+chips(c)+'</div>';
+function about(){$('exp').innerHTML=E.map(cd).join('');$('edu').innerHTML=F.map(cd).join('');$('sk').innerHTML=K.map(([h,c])=>'<div class="cd"><b>'+L(h)+'</b>'+chips(c)+'</div>').join('')}
 let first=true;
 const nodes=[];
 for(const r of document.querySelectorAll('header,main,footer')){const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const k=n.textContent.trim();if(EN[k])nodes.push([n,n.textContent,n.textContent.replace(k,EN[k])])}}
@@ -344,7 +343,7 @@ function paint(){
  for(const [n,pt,en] of nodes)n.textContent=lang==='en'?en:pt;
  $('lang').textContent=lang==='en'?'PT':'EN';$('lang').setAttribute('aria-label',lang==='en'?'Mudar para português':'Switch to English');
  $('tick').innerHTML=tech.concat(tech).map(t=>'<span>'+t+'</span>').join('');
- cases();
+ cases();about();
  if(first){first=false;document.querySelectorAll('.case').forEach(e=>e.classList.remove('in'))}
  observe();
 }
