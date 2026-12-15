@@ -104,7 +104,7 @@ a{color:inherit}
 .about .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end}
 .quote{font:italic 500 clamp(28px,3.4vw,42px)/1.2 Lora,serif;margin:0}
 .quote em{font-style:italic;color:var(--wine)}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(40px,6vw,72px)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(40px,6vw,72px)}
 .flow div{padding:20px 20px 0 0}
 .flow b{display:block;font:600 22px/1.2 Lora,serif;margin-bottom:6px}
 .flow span{color:var(--soft);font-size:16px}
@@ -119,7 +119,7 @@ a{color:inherit}
 .skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin-top:clamp(48px,7vw,88px)}
 .skills h3{font:700 15px "Hanken Grotesk",sans-serif;margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .skills p{margin:0;color:var(--soft);font-size:16px}
-@media(max-width:860px){.about .top2,.cols{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div{padding-bottom:16px}.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.about .top2,.cols{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow div{padding-bottom:16px}.skills{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.skills{grid-template-columns:1fr}}
 </style>
 <section class="band about" id="sobre">
@@ -132,7 +132,6 @@ a{color:inherit}
       <div><b>Entender</b><span>Converso com quem vai usar e descubro o problema antes de abrir o editor.</span></div>
       <div><b>Modelar</b><span>Desenho o banco de dados e decido quem pode ver e alterar cada informação.</span></div>
       <div><b>Construir</b><span>Faço a API e a interface, testo no computador e no celular e publico.</span></div>
-      <div><b>Documentar</b><span>Escrevo o README, o guia de uso e o roteiro de apresentação.</span></div>
     </div>
     <div class="cols">
       <div class="rv"><h3>Experiência</h3><ul class="rows">
@@ -272,7 +271,6 @@ const EN={"Início":"Home","Quem sou eu":"About me","Projetos":"Projects","Conta
 "Entender":"Understand","Converso com quem vai usar e descubro o problema antes de abrir o editor.":"I talk to the people who will use it and find the problem before opening the editor.",
 "Modelar":"Model","Desenho o banco de dados e decido quem pode ver e alterar cada informação.":"I design the database and decide who can see and change each piece of data.",
 "Construir":"Build","Faço a API e a interface, testo no computador e no celular e publico.":"I build the API and the interface, test on desktop and mobile, and ship it.",
-"Documentar":"Document","Escrevo o README, o guia de uso e o roteiro de apresentação.":"I write the README, the user guide and the demo script.",
 "Experiência":"Experience","Formação":"Education","Desenvolvimento de sites":"Web development","Atual":"Current","Crio e mantenho sites e sistemas web.":"I build and maintain websites and web systems.",
 "Operadora de caixa · Ômega Jóias":"Cashier · Ômega Jóias","Desde nov 2023":"Since Nov 2023","Abertura e fechamento de caixa, controle de valores, atendimento ao cliente e organização da loja com a equipe.":"Opening and closing the register, cash control, customer service and keeping the store organized with the team.",
 "Aprendiz de assistente administrativo · TV Leste":"Administrative assistant apprentice · TV Leste","Mar a ago 2025":"Mar to Aug 2025","Recepção e atendimento ao público, controle de entrada e saída, arquivamento e digitalização de documentos e atendimento telefônico.":"Front desk and public service, visitor check-in, filing and scanning documents, and answering phones.",
@@ -298,10 +296,10 @@ const nutri='<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#ff
 const P=[
  {img:'partilha',c:'#cfe3d7',m:{pt:'Front-end · Individual · Publicado',en:'Front-end · Solo · Live'},t:'Partilha',s:{pt:'Plataforma de campanhas de doação de alimentos para ONGs, abrigos e instituições.',en:'A food donation campaign platform for NGOs, shelters and charities.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'Instituições recebiam doações sem saber o que chegava, em que quantidade e com que validade.',en:'Charities received donations without knowing what was coming, how much, or when it expired.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Banco PostgreSQL com 5 tabelas, login com Supabase Auth, gatilho que cria o perfil no cadastro e políticas RLS para doador e administrador.',en:'A PostgreSQL database with 5 tables, Supabase Auth login, a trigger that creates the profile on sign-up and RLS policies for donors and admins.'}],[{pt:'Resultado',en:'Result'},{pt:'Sistema publicado: o doador registra item, quantidade e validade, e a coordenação confirma cada entrega.',en:'A live system: donors log item, quantity and expiry date, and coordinators confirm each delivery.'}]],
-  tg:['React','Vite','Supabase','PostgreSQL','TanStack Query','Vercel'],l:[[{pt:'Ver online',en:'Live site'},'https://partilha-doacoes.vercel.app',1],[{pt:'Código',en:'Code'},'https://github.com/0-Auria-0/partilha-doacoes']]},
- {img:'semijoias',c:'#efdcb8',m:{pt:'Sistema de gestão · Duas versões',en:'Management system · Two versions'},t:{pt:'Sistema Semijoias',en:'Semijoias System'},s:{pt:'Gestão completa para uma loja de semijoias, com clientes, vendas, estoque e despesas.',en:'Full management for a jewelry store: customers, sales, stock and expenses.'},
-  cs:[[{pt:'O problema',en:'Problem'},{pt:'A loja controlava vendas e estoque de forma espalhada, sem visão do mês.',en:'The store tracked sales and stock in scattered places, with no monthly overview.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Primeira versão com API em Node.js, Express, banco Neon e login com Google. Depois refiz em TanStack Start com TypeScript, Supabase e Drizzle ORM.',en:'A first version with a Node.js and Express API, a Neon database and Google login. Then I rebuilt it with TanStack Start, TypeScript, Supabase and Drizzle ORM.'}],[{pt:'Resultado',en:'Result'},{pt:'Área autenticada com painel, clientes, peças e estoque, vendas e despesas.',en:'A signed-in area with a dashboard, customers, products and stock, sales and expenses.'}]],
-  tg:['Node.js','Express','TypeScript','TanStack Start','Supabase','Chart.js'],l:[[{pt:'Código da versão 2',en:'Version 2 code'},'https://github.com/0-Auria-0/professional-website-refresh',1],[{pt:'Código da versão 1',en:'Version 1 code'},'https://github.com/0-Auria-0/sistema-seminojas']]},
+  tg:['React','Vite','Supabase','PostgreSQL','TanStack Query','Vercel'],l:[[{pt:'Abrir o site',en:'Open the site'},'https://partilha-doacoes.vercel.app',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/partilha-doacoes']]},
+ {img:'semijoias',c:'#efdcb8',m:{pt:'Sistema de gestão · Publicado',en:'Management system · Live'},t:{pt:'Sistema Semijoias',en:'Semijoias System'},s:{pt:'Sistema completo para revendedoras de semijoias, pensado para ser vendido como assinatura.',en:'A complete system for jewelry resellers, designed to be sold as a subscription.'},
+  cs:[[{pt:'O problema',en:'Problem'},{pt:'Revendedoras controlavam vendas, fiado, estoque e garantias no caderno, sem visão do mês.',en:'Resellers tracked sales, store credit, stock and warranties in notebooks, with no monthly overview.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Vendas com leitor de código de barras, estoque com margem de lucro, fiado com cobrança pelo WhatsApp, cartões de garantia, catálogo online com carrinho, perfis de ajudante com permissões e app instalável no celular.',en:'Sales with a barcode scanner, stock with profit margin, store credit with WhatsApp reminders, warranty cards, an online catalog with a cart, helper roles with permissions and an installable mobile app.'}],[{pt:'Resultado',en:'Result'},{pt:'Publicado na Cloudflare, com contas separadas por cliente, teste grátis de 30 dias e um painel só meu para administrar as assinaturas.',en:'Live on Cloudflare, with separate accounts per customer, a 30-day free trial and an admin panel for managing subscriptions.'}]],
+  tg:['TypeScript','React','TanStack Start','Supabase','PostgreSQL','Cloudflare'],ph:{pt:'Telas da primeira versão, com dados de exemplo.',en:'Screens from the first version, with sample data.'},l:[[{pt:'Abrir o site',en:'Open the site'},'https://sistema-semijoias.pbret.workers.dev',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/professional-website-refresh']]},
  {img:'noe',c:'#2b2627',m:{pt:'Projeto próprio · Em uso no meu negócio',en:'Own project · Used in my business'},t:'Nó e Artes',s:{pt:'O sistema de gestão do meu ateliê de crochê sob encomenda, pensado a partir da minha rotina real.',en:'The management system for my made-to-order crochet studio, designed around my real routine.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'Pedidos, prazos, preço e materiais ficavam espalhados no caderno e nas conversas.',en:'Orders, deadlines, prices and materials were scattered across notebooks and chats.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Quadro de pedidos por etapa, calculadora de preço, receitas, estoque de fios e painel do mês. Tem dois recursos com IA: análise das referências das clientes e pesquisa semanal de tendências.',en:'An order board by stage, a price calculator, patterns, yarn stock and a monthly dashboard. It has two AI features: analyzing customer references and a weekly trend search.'}],[{pt:'Resultado',en:'Result'},{pt:'Uso no dia a dia para aceitar pedidos com prazo realista e preço justo.',en:'I use it daily to accept orders with realistic deadlines and fair prices.'}]],
   n:{pt:'Sistema de uso interno. Mostro funcionando na entrevista.',en:'Internal tool. I can demo it live in an interview.'},tg:['HTML','CSS','JavaScript'],l:[]},
@@ -322,7 +320,7 @@ function observe(){
  els.forEach(e=>io.observe(e));
 }
 function cases(){
- $('cases').innerHTML=P.map((p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div><div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3><p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'">'+L(a)+'</a>').join('')+'</div></div></article>').join('');
+ $('cases').innerHTML=P.map((p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div><div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3><p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>').join('');
  $('small').innerHTML=S.map(([t,d,r])=>'<a href="https://github.com/0-Auria-0/'+r+'"><b>'+L(t)+'</b><span>'+L(d)+'</span></a>').join('');
 }
 let first=true;
