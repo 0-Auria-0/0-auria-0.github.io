@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfólio Paula Brêtas</title>
-<meta name="claude:search" content="Portfólio pessoal de uma estudante de Sistemas de Informação em uma página só que se lê rolando: abertura com foto redonda e saudação, quem sou eu, projetos com telas reais, negócio próprio de crochê e rodapé de contato. Menu fixo no topo com as seções, animações ao descer, versão em inglês e modo escuro. Visual claro e elegante em papel, preto e vinho, com tipografia serifada.">
+<meta name="claude:search" content="Portfólio pessoal de uma estudante de Sistemas de Informação em uma página só que se lê rolando: abertura com foto redonda e saudação, quem sou eu, projetos com telas reais, negócio próprio de crochê e rodapé de contato. Menu fixo no topo com as seções, animações ao descer, projetos publicados e em desenvolvimento, versão em inglês e modo escuro. Visual claro e elegante em papel, preto e vinho, com tipografia serifada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -163,6 +163,12 @@ a{color:inherit}
 .work{background:var(--paper2)}
 .case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
 .case:first-child{border-top:0}
+.grp{font-size:clamp(26px,3vw,34px);margin:clamp(40px,6vw,64px) 0 0;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.gl{color:var(--soft);margin:12px 0 0}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--blush);color:var(--wine);margin-bottom:10px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--wine);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.prog{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--wine);background:var(--paper);border-radius:0 10px 10px 0;font-size:15.5px}.prog b{color:var(--wine)}
 .case.alt .shots{order:2}
 .shots{position:relative;padding:clamp(16px,3vw,32px);border-radius:28px;background:var(--c)}
 .frame{background:#fff;border-radius:12px;box-shadow:0 26px 50px -24px #3a1a2280;overflow:hidden}
@@ -191,7 +197,11 @@ a{color:inherit}
 <section class="band work" id="projetos">
   <div class="wrap">
     <div class="rv"><p class="kick">Projetos</p><h2>O que eu já construí</h2><p class="lead">Sistemas completos, com banco de dados, login e regras de acesso. Cada um resolve o problema de alguém.</p></div>
+    <h3 class="grp rv">Publicados</h3>
     <div id="cases"></div>
+    <h3 class="grp rv" id="em-desenvolvimento">Em desenvolvimento</h3>
+    <p class="gl rv">Projetos que ainda estou construindo. Esta parte é atualizada conforme eles avançam.</p>
+    <div id="dev"></div>
     <div class="rv" style="margin-top:clamp(32px,5vw,56px)"><p class="kick">Exercícios da faculdade em C#</p><div class="small" id="small"></div></div>
   </div>
 </section>
@@ -283,7 +293,7 @@ const EN={"Início":"Home","Quem sou eu":"About me","Projetos":"Projects","Conta
 "Dados":"Data","Ferramentas":"Tools","Suporte e escritório":"Support and office","Pessoas":"People",
 "React, Vite, TanStack Query e Router, Tailwind CSS, HTML e CSS":"React, Vite, TanStack Query and Router, Tailwind CSS, HTML and CSS","Node.js, Express, TypeScript, C# com .NET e Windows Forms":"Node.js, Express, TypeScript, C# with .NET and Windows Forms","PostgreSQL, MySQL, Supabase, Neon, Drizzle ORM e políticas RLS":"PostgreSQL, MySQL, Supabase, Neon, Drizzle ORM and RLS policies","Git e GitHub, Vercel, Netlify e Scrum":"Git and GitHub, Vercel, Netlify and Scrum",
 "Windows, Pacote Office, Excel avançado, Power BI e manutenção de computadores":"Windows, Microsoft Office, advanced Excel, Power BI and computer maintenance","Atendimento ao cliente, trabalho em equipe, organização e ensino de informática básica":"Customer service, teamwork, organization and teaching basic computer skills",
-"O que eu já construí":"What I've built","Sistemas completos, com banco de dados, login e regras de acesso. Cada um resolve o problema de alguém.":"Complete systems with a database, login and access rules. Each one solves someone's problem.",
+"O que eu já construí":"What I've built","Publicados":"Live","Em desenvolvimento":"In progress","Projetos que ainda estou construindo. Esta parte é atualizada conforme eles avançam.":"Projects I am still building. This part is updated as they move forward.","Sistemas completos, com banco de dados, login e regras de acesso. Cada um resolve o problema de alguém.":"Complete systems with a database, login and access rules. Each one solves someone's problem.",
 "Exercícios da faculdade em C#":"College exercises in C#","Meu negócio":"My business",
 "Ateliê de crochê sob encomenda que eu fundei em Governador Valadares. Para dar conta dos pedidos, criei o sistema de gestão que uso todos os dias.":"A made-to-order crochet studio I founded in Governador Valadares. To keep up with orders, I built the management system I use every day.",
 "Pedidos":"Orders","Quadro por etapa, sinal pago e prazo de cada encomenda.":"Board by stage, deposit and due date for every order.","Preço justo":"Fair pricing","Valor da hora, custo dos materiais e margem de lucro.":"Hourly rate, material cost and profit margin.",
@@ -301,10 +311,10 @@ const P=[
  {img:'semijoias',c:'#efdcb8',m:{pt:'Sistema de gestão · Publicado',en:'Management system · Live'},t:{pt:'Sistema Semijoias',en:'Semijoias System'},s:{pt:'Sistema completo para revendedoras de semijoias, pensado para ser vendido como assinatura.',en:'A complete system for jewelry resellers, designed to be sold as a subscription.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'Revendedoras controlavam vendas, fiado, estoque e garantias no caderno, sem visão do mês.',en:'Resellers tracked sales, store credit, stock and warranties in notebooks, with no monthly overview.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Vendas com leitor de código de barras, estoque com margem de lucro, fiado com cobrança pelo WhatsApp, cartões de garantia, catálogo online com carrinho, perfis de ajudante com permissões e app instalável no celular.',en:'Sales with a barcode scanner, stock with profit margin, store credit with WhatsApp reminders, warranty cards, an online catalog with a cart, helper roles with permissions and an installable mobile app.'}],[{pt:'Resultado',en:'Result'},{pt:'Publicado na Cloudflare, com contas separadas por cliente, teste grátis de 30 dias e um painel só meu para administrar as assinaturas.',en:'Live on Cloudflare, with separate accounts per customer, a 30-day free trial and an admin panel for managing subscriptions.'}]],
   tg:['TypeScript','React','TanStack Start','Supabase','PostgreSQL','Cloudflare'],ph:{pt:'Telas da primeira versão, com dados de exemplo.',en:'Screens from the first version, with sample data.'},l:[[{pt:'Abrir o site',en:'Open the site'},'https://sistema-semijoias.pbret.workers.dev',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/professional-website-refresh']]},
- {img:'noe',c:'#2b2627',m:{pt:'Projeto próprio · Em uso no meu negócio',en:'Own project · Used in my business'},t:'Nó e Artes',s:{pt:'O sistema de gestão do meu ateliê de crochê sob encomenda, pensado a partir da minha rotina real.',en:'The management system for my made-to-order crochet studio, designed around my real routine.'},
-  cs:[[{pt:'O problema',en:'Problem'},{pt:'Pedidos, prazos, preço e materiais ficavam espalhados no caderno e nas conversas.',en:'Orders, deadlines, prices and materials were scattered across notebooks and chats.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Quadro de pedidos por etapa, calculadora de preço, receitas, estoque de fios e painel do mês. Tem dois recursos com IA: análise das referências das clientes e pesquisa semanal de tendências.',en:'An order board by stage, a price calculator, patterns, yarn stock and a monthly dashboard. It has two AI features: analyzing customer references and a weekly trend search.'}],[{pt:'Resultado',en:'Result'},{pt:'Uso no dia a dia para aceitar pedidos com prazo realista e preço justo.',en:'I use it daily to accept orders with realistic deadlines and fair prices.'}]],
-  n:{pt:'Sistema de uso interno. Mostro funcionando na entrevista.',en:'Internal tool. I can demo it live in an interview.'},tg:['HTML','CSS','JavaScript'],l:[]},
- {svg:1,c:'#f6d2bd',m:{pt:'Laboratório de Soluções Tecnológicas II · Em equipe',en:'Technology Solutions Lab II · Team project'},t:'NutriEscola',s:{pt:'Sistema de alimentação escolar. Minha equipe desenvolveu o módulo Cantina.',en:'A school meals system. My team built the Cafeteria module.'},
+ {img:'noe',c:'#2b2627',dev:1,stage:{pt:'Usando no dia a dia, falta publicar a vitrine para clientes',en:'In daily use; the customer storefront is next'},m:{pt:'Projeto próprio · Meu negócio',en:'Own project · My business'},t:'Nó e Artes',s:{pt:'O sistema de gestão do meu ateliê de crochê sob encomenda, pensado a partir da minha rotina real.',en:'The management system for my made-to-order crochet studio, designed around my real routine.'},
+  cs:[[{pt:'O problema',en:'Problem'},{pt:'Pedidos, prazos, preço e materiais ficavam espalhados no caderno e nas conversas.',en:'Orders, deadlines, prices and materials were scattered across notebooks and chats.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Quadro de pedidos por etapa, calculadora de preço, receitas, estoque de fios e painel do mês. Tem dois recursos com IA: análise das referências das clientes e pesquisa semanal de tendências.',en:'An order board by stage, a price calculator, patterns, yarn stock and a monthly dashboard. It has two AI features: analyzing customer references and a weekly trend search.'}],[{pt:'Resultado',en:'Result'},{pt:'Já uso no dia a dia para aceitar pedidos com prazo realista e preço justo. Ainda não está publicado.',en:'I already use it daily to accept orders with realistic deadlines and fair prices. Not published yet.'}]],
+  n:{pt:'Mostro funcionando na entrevista.',en:'I can demo it live in an interview.'},tg:['HTML','CSS','JavaScript'],l:[]},
+ {svg:1,dev:1,stage:{pt:'Primeira etapa entregue, validação com a escola na próxima',en:'First stage delivered; school validation is next'},c:'#f6d2bd',m:{pt:'Laboratório de Soluções Tecnológicas II · Em equipe',en:'Technology Solutions Lab II · Team project'},t:'NutriEscola',s:{pt:'Sistema de alimentação escolar. Minha equipe desenvolveu o módulo Cantina.',en:'A school meals system. My team built the Cafeteria module.'},
   cs:[[{pt:'O problema',en:'Problem'},{pt:'A escola precisava organizar o que a cantina oferece e acompanhar a alimentação dos alunos.',en:'The school needed to organize what the cafeteria offers and follow what students eat.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Atuei como Scrum Master: conduzi o quadro, as entregas e o ritmo da equipe, além do levantamento de requisitos.',en:'I was the Scrum Master: I ran the board, deliveries and team pace, and gathered requirements.'}],[{pt:'Resultado',en:'Result'},{pt:'Entrega com relatório, apresentação e vídeo. A validação com a escola fica para a próxima etapa.',en:'Delivered with a report, a presentation and a video. Validation with the school is planned for the next stage.'}]],
   tg:['Scrum',{pt:'Requisitos',en:'Requirements'},{pt:'Trabalho em equipe',en:'Teamwork'}],l:[]}
 ];
@@ -320,8 +330,11 @@ function observe(){
  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
  els.forEach(e=>io.observe(e));
 }
+const devl={pt:'Em desenvolvimento',en:'In progress'},stl={pt:'Etapa atual',en:'Current stage'};
+const card=(p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div>'+(p.dev?'<span class="badge">'+L(devl)+'</span>':'')+'<div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3>'+(p.dev?'<p class="prog"><b>'+L(stl)+':</b> '+L(p.stage)+'</p>':'')+'<p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>';
 function cases(){
- $('cases').innerHTML=P.map((p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div><div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3><p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>').join('');
+ $('cases').innerHTML=P.filter(p=>!p.dev).map(card).join('');
+ $('dev').innerHTML=P.filter(p=>p.dev).map(card).join('');
  $('small').innerHTML=S.map(([t,d,r])=>'<a href="https://github.com/0-Auria-0/'+r+'"><b>'+L(t)+'</b><span>'+L(d)+'</span></a>').join('');
 }
 let first=true;
