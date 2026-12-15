@@ -8,4 +8,4 @@ Portfólio pessoal de desenvolvedora: projetos, estudos de caso, formação e co
 - Telas reais dos projetos em `img/` (com dados de exemplo)
 - Currículo em `curriculo.pdf`
 
-Publicado com GitHub Pages em https://0-auria-0.github.io
+Publicado em https://devpbretas.vercel.app (também em https://0-auria-0.github.io)
