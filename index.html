@@ -37,11 +37,43 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--wine);outline-offset:3px}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.hi,.hi.ring{opacity:1!important;transform:none!important}}
+.topbar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--wine);z-index:60;transform-origin:left;transform:scaleX(var(--p,0))}
+.js .rv h2{clip-path:inset(0 0 100% 0);transform:translateY(34px);transition:clip-path .9s cubic-bezier(.2,.7,.2,1) .1s,transform .9s cubic-bezier(.2,.7,.2,1) .1s}
+.js .rv.in h2{clip-path:inset(0 0 -20% 0);transform:none}
+.js .st{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms + .15s)}
+.js .in .st{opacity:1;transform:none}
+.wait .hi{animation-play-state:paused}
+.opening{position:fixed;inset:0;z-index:100;background:#171214;color:#f3e9e6;display:grid;place-items:center;text-align:center;padding:24px;clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.75,0,.2,1)}
+.opening.out{clip-path:inset(0 0 100% 0)}
+.opening .ph{position:relative;width:150px;height:150px;margin:0 auto 30px}
+.opening .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;animation:pop 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.opening .ph svg{position:absolute;left:-16px;top:-16px;width:182px;height:182px;transform:rotate(-90deg)}
+.opening .ph circle{fill:none;stroke:#d6b46e;stroke-width:1.5;stroke-dasharray:540;stroke-dashoffset:540;animation:draw 1.5s .35s cubic-bezier(.6,0,.2,1) forwards}
+.opening small{display:block;color:#d6b46e;font-weight:600;font-size:15px;letter-spacing:.1em;opacity:0;animation:up .7s .75s forwards}
+.opening .nm{font:600 clamp(44px,7vw,84px)/1.08 Lora,Georgia,serif;margin-top:6px;overflow:hidden;padding-bottom:6px}
+.opening .nm span{display:inline-block;opacity:0;transform:translateY(100%);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.9s + var(--i)*45ms)}
+.opening .ln{width:180px;height:2px;background:#ffffff1f;margin:26px auto 0;overflow:hidden}
+.opening .ln i{display:block;height:100%;background:#d6b46e;transform:scaleX(0);transform-origin:left;animation:grow 2.2s .2s ease-in-out forwards}
+.opening .skip{position:absolute;right:20px;bottom:20px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #f3e9e633;background:transparent;color:#cdbfc2;font:600 14px "Hanken Grotesk",sans-serif;cursor:pointer}
+.opening .skip:hover{color:#fff;border-color:#f3e9e6}
+@keyframes pop{from{opacity:0;transform:scale(.55)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes grow{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.hi,.hi.ring,.js .st,.js .rv h2,.js .case .shots,.js .case .frame.b2,.js .case .txt{opacity:1!important;transform:none!important;clip-path:none!important}.opening,.blob{display:none!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="topbar" id="topbar" aria-hidden="true"></div>
+<div class="opening" id="intro" aria-hidden="true" hidden>
+  <div>
+    <div class="ph"><img src="img/paula-brasil.jpg" alt="" width="800" height="800"><svg viewBox="0 0 182 182"><circle cx="91" cy="91" r="86"/></svg></div>
+    <small>PORTFÓLIO DE</small>
+    <div class="nm" id="nm"></div>
+    <div class="ln"><i></i></div>
+  </div>
+  <button class="skip" id="skip" tabindex="-1">Pular</button>
+</div>
 
 <style>
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -74,6 +106,15 @@ a{color:inherit}
 <main>
 <style>
 .hero{min-height:calc(100svh - 69px);display:grid;place-items:center;text-align:center;padding-block:clamp(40px,6vw,72px);padding-inline:max(5vw,18px);background:radial-gradient(ellipse 70% 55% at 50% 38%,var(--blush),transparent 70%)}
+.hero{position:relative;overflow:hidden}
+.hero>div{position:relative;z-index:1}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;display:none}
+@media(min-width:861px) and (pointer:fine){.blob{display:block}}
+.b1{width:520px;height:520px;left:-140px;top:8%;background:radial-gradient(circle,#e8b9b080,transparent 65%);animation:fl1 14s ease-in-out infinite}
+.b2{width:440px;height:440px;right:-120px;bottom:-60px;background:radial-gradient(circle,#d6b46e40,transparent 65%);animation:fl2 17s ease-in-out infinite}
+@keyframes fl1{50%{transform:translate(60px,40px) scale(1.08)}}
+@keyframes fl2{50%{transform:translate(-70px,-30px) scale(1.1)}}
+.ring{transition:translate .4s ease-out}
 .hero .label{font-size:15px;font-weight:600;color:var(--gold);margin:0 0 50px;letter-spacing:.04em}
 .ring{position:relative;width:clamp(190px,24vw,260px);aspect-ratio:1;margin:0 auto}
 .ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1.5px solid var(--gold);opacity:.7}
@@ -84,6 +125,8 @@ a{color:inherit}
 .hero .role{margin:16px auto 0;color:var(--wine);font-weight:600}
 .hero .intro{margin:14px auto 30px;max-width:44ch;font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
 .hero .acts{justify-content:center}
+.avail{display:inline-flex;align-items:center;gap:8px;margin:22px 0 0;font-size:14.5px;color:var(--soft)}
+.avail b{width:8px;height:8px;border-radius:50%;background:#3aa76d;box-shadow:0 0 0 4px #3aa76d33}
 .down{display:inline-grid;place-items:center;width:44px;height:44px;margin-top:40px;border-radius:50%;border:1px solid var(--line);text-decoration:none;color:var(--soft);animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 .hi{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -97,14 +140,16 @@ a{color:inherit}
 @keyframes mv{to{transform:translateX(-50%)}}
 </style>
 <section class="hero" id="inicio">
+  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
   <div>
     <p class="label hi d1">Portfólio de Paula Brêtas</p>
     <div class="ring hi d2"><img src="img/paula-brasil.jpg" alt="Foto de Paula Brêtas" width="800" height="800"></div>
     <p class="hello hi d3">Muito prazer,</p>
     <h1 class="hi d4">sou a Paula</h1>
     <p class="role hi d5">Desenvolvedora Full Stack · Estudante de Sistemas de Informação</p>
-    <p class="intro hi d5">Eu crio sistemas web completos, do banco de dados à tela, para problemas de gente de verdade.</p>
-    <div class="acts hi d6"><a class="btn f" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Entrar em contato</a></div>
+    <p class="intro hi d5">Crio sistemas web completos, do banco de dados à interface. Dois deles já estão no ar e podem ser testados aqui.</p>
+    <div class="acts hi d6"><a class="btn f" href="#projetos">Ver projetos</a><a class="btn" href="curriculo.pdf" target="_blank" rel="noopener">Baixar currículo</a><a class="btn" href="#contato">Entrar em contato</a></div>
+    <p class="avail hi d6"><b></b>Disponível para estágio · Governador Valadares, MG</p>
     <a class="down hi" href="#sobre" aria-label="Descer para Quem sou eu">↓</a>
   </div>
 </section>
@@ -138,12 +183,12 @@ a{color:inherit}
   <div class="wrap">
     <div class="top2 rv">
       <div><p class="kick">Quem sou eu</p><p class="quote">Gosto de transformar <em>problemas reais</em> em sistemas que funcionam.</p></div>
-      <p class="lead">Desenvolvedora full stack e estudante do 5º período de Sistemas de Informação na Univale, em Governador Valadares. Procuro um estágio para crescer com um time de verdade.</p>
+      <p class="lead">Sou desenvolvedora full stack e estou no 5º período de Sistemas de Informação na Univale, em Governador Valadares. Busco um estágio em desenvolvimento, suporte ou análise de sistemas, onde eu possa contribuir desde o início e aprender com um time experiente.</p>
     </div>
     <div class="flow rv">
-      <div><b>Entender</b><span>Converso com quem vai usar e descubro o problema antes de abrir o editor.</span></div>
-      <div><b>Modelar</b><span>Desenho o banco de dados e decido quem pode ver e alterar cada informação.</span></div>
-      <div><b>Construir</b><span>Faço a API e a interface, testo no computador e no celular e publico.</span></div>
+      <div><b>Entender</b><span>Converso com quem vai usar o sistema e entendo o problema antes de escrever código.</span></div>
+      <div><b>Modelar</b><span>Modelo o banco de dados e defino quem pode ver e alterar cada informação.</span></div>
+      <div><b>Construir</b><span>Desenvolvo a API e a interface, testo no computador e no celular e coloco no ar.</span></div>
     </div>
     <div class="cols">
       <div class="rv"><h3>Experiência</h3><div class="cards" id="exp"></div></div>
@@ -164,6 +209,17 @@ a{color:inherit}
 @keyframes pulse{50%{opacity:.3}}
 .prog{margin:0 0 16px;padding:10px 14px;border-left:3px solid var(--wine);background:var(--paper);border-radius:0 10px 10px 0;font-size:15.5px}.prog b{color:var(--wine)}
 .case.alt .shots{order:2}
+.js .case .shots{opacity:0;transform:translateX(-70px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .case.alt .shots{transform:translateX(70px)}
+.js .case.in .shots{opacity:1;transform:none}
+@media(max-width:860px){.js .case .shots,.js .case.alt .shots{transform:translateY(40px)}.js .case.in .shots{transform:none}}
+html{overflow-x:clip}
+.js .case .frame.b2{opacity:0;translate:0 40px;transition:opacity .8s .55s,translate .9s .55s cubic-bezier(.2,.7,.2,1)}
+.js .case.in .frame.b2{opacity:1;translate:0 0}
+.js .case .txt{opacity:0;transform:translateY(30px);transition:opacity .8s .2s,transform .9s .2s cubic-bezier(.2,.7,.2,1)}
+.js .case.in .txt{opacity:1;transform:none}
+.shots>.frame:first-child{transition:transform .5s ease-out;will-change:transform}
+.case:hover .shots>.frame:first-child{box-shadow:0 40px 70px -30px #3a1a2299}
 .shots{position:relative;padding:clamp(16px,3vw,32px);border-radius:28px;background:var(--c)}
 .frame{background:#fff;border-radius:12px;box-shadow:0 26px 50px -24px #3a1a2280;overflow:hidden}
 .frame i{display:flex;gap:6px;padding:9px 12px;background:#f1ebe7}
@@ -190,18 +246,20 @@ a{color:inherit}
 </style>
 <section class="band work" id="projetos">
   <div class="wrap">
-    <div class="rv"><p class="kick">Projetos</p><h2>O que eu já construí</h2><p class="lead">Sistemas completos, com banco de dados, login e regras de acesso. Cada um resolve o problema de alguém.</p></div>
+    <div class="rv"><p class="kick">Projetos</p><h2>O que eu já construí</h2><p class="lead">Sistemas completos, com banco de dados, login e controle de acesso. Cada um nasceu de uma necessidade real.</p></div>
     <h3 class="grp rv">Publicados</h3>
     <div id="cases"></div>
     <h3 class="grp rv" id="em-desenvolvimento">Em desenvolvimento</h3>
-    <p class="gl rv">Projetos que ainda estou construindo. Esta parte é atualizada conforme eles avançam.</p>
+    <p class="gl rv">Projetos em construção. Atualizo esta parte conforme eles avançam.</p>
     <div id="dev"></div>
-    <div class="rv" style="margin-top:clamp(32px,5vw,56px)"><p class="kick">Exercícios da faculdade em C#</p><div class="small" id="small"></div></div>
+    <div class="rv" style="margin-top:clamp(32px,5vw,56px)"><p class="kick">Projetos da faculdade em C#</p><div class="small" id="small"></div></div>
   </div>
 </section>
 
 <style>
-.noe{background:var(--deep);color:#f3e9e6}
+.noe{background:var(--deep);color:#f3e9e6;position:relative;overflow:hidden}
+.noe::before{content:"";position:absolute;inset:0;background:radial-gradient(600px circle at var(--sx,70%) var(--sy,40%),#7a223833,transparent 60%);pointer-events:none;transition:background .1s}
+.noe .wrap{position:relative}
 .noe .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .noe h2{color:#e9d3a5}
 .noe .kick{color:#e39aab}
@@ -218,7 +276,7 @@ a{color:inherit}
     <div class="rv">
       <p class="kick">Meu negócio</p>
       <h2>Nó e Artes</h2>
-      <p class="l">Ateliê de crochê sob encomenda que eu fundei em Governador Valadares. Para dar conta dos pedidos, criei o sistema de gestão que uso todos os dias.</p>
+      <p class="l">Ateliê de crochê sob encomenda que fundei em Governador Valadares. Para organizar os pedidos, criei o sistema de gestão que uso todos os dias.</p>
       <div class="feat">
         <div><b>Pedidos</b><span>Quadro por etapa, sinal pago e prazo de cada encomenda.</span></div>
         <div><b>Preço justo</b><span>Valor da hora, custo dos materiais e margem de lucro.</span></div>
@@ -252,7 +310,7 @@ a{color:inherit}
     <div class="rv">
       <p class="kick">Contato</p>
       <h2>Vamos <i>conversar?</i></h2>
-      <p class="lead">Procuro estágio em desenvolvimento, suporte ou análise de sistemas em Governador Valadares e região. Vou adorar mostrar meus projetos funcionando.</p>
+      <p class="lead">Estou disponível para estágio em desenvolvimento, suporte ou análise de sistemas em Governador Valadares e região. Se quiser ver meus projetos funcionando, é só marcar uma conversa.</p>
     </div>
     <div class="cg rv">
       <a href="mailto:pbretas15@gmail.com"><b>E-mail</b><span>pbretas15@gmail.com</span></a>
@@ -269,13 +327,13 @@ a{color:inherit}
 const EN={"Início":"Home","Quem sou eu":"About me","Projetos":"Projects","Contato":"Contact",
 "Portfólio de Paula Brêtas":"Paula Brêtas · Portfolio","Muito prazer,":"Nice to meet you,","sou a Paula":"I'm Paula",
 "Desenvolvedora Full Stack · Estudante de Sistemas de Informação":"Full Stack Developer · Information Systems student","Competências":"Skills",
-"Eu crio sistemas web completos, do banco de dados à tela, para problemas de gente de verdade.":"I build complete web systems, from the database to the screen, for real people's problems.",
-"Ver projetos":"See projects","Entrar em contato":"Get in touch",
+"Crio sistemas web completos, do banco de dados à interface. Dois deles já estão no ar e podem ser testados aqui.":"I build complete web systems, from the database to the interface. Two of them are live and you can try them here.",
+"Ver projetos":"See projects","Baixar currículo":"Download résumé","Disponível para estágio · Governador Valadares, MG":"Open to internships · Governador Valadares, Brazil","Entrar em contato":"Get in touch",
 "Gosto de transformar":"I like turning","problemas reais":"real problems","em sistemas que funcionam.":"into systems that work.",
-"Desenvolvedora full stack e estudante do 5º período de Sistemas de Informação na Univale, em Governador Valadares. Procuro um estágio para crescer com um time de verdade.":"I'm Paula, a fifth-semester Information Systems student at Univale, in Governador Valadares, Brazil, and I already work in web development. I'm looking for an internship to grow with a real team.",
-"Entender":"Understand","Converso com quem vai usar e descubro o problema antes de abrir o editor.":"I talk to the people who will use it and find the problem before opening the editor.",
-"Modelar":"Model","Desenho o banco de dados e decido quem pode ver e alterar cada informação.":"I design the database and decide who can see and change each piece of data.",
-"Construir":"Build","Faço a API e a interface, testo no computador e no celular e publico.":"I build the API and the interface, test on desktop and mobile, and ship it.",
+"Sou desenvolvedora full stack e estou no 5º período de Sistemas de Informação na Univale, em Governador Valadares. Busco um estágio em desenvolvimento, suporte ou análise de sistemas, onde eu possa contribuir desde o início e aprender com um time experiente.":"I'm a full stack developer in the fifth semester of Information Systems at Univale, in Governador Valadares, Brazil. I'm looking for an internship in development, support or systems analysis where I can contribute from day one and learn from an experienced team.",
+"Entender":"Understand","Converso com quem vai usar o sistema e entendo o problema antes de escrever código.":"I talk to the people who will use the system and understand the problem before writing code.",
+"Modelar":"Model","Modelo o banco de dados e defino quem pode ver e alterar cada informação.":"I model the database and define who can see and change each piece of data.",
+"Construir":"Build","Desenvolvo a API e a interface, testo no computador e no celular e coloco no ar.":"I build the API and the interface, test on desktop and mobile, and ship it.",
 "Experiência":"Experience","Formação":"Education","Desenvolvimento de sites":"Web development","Atual":"Current","Crio e mantenho sites e sistemas web.":"I build and maintain websites and web systems.",
 "Operadora de caixa · Ômega Jóias":"Cashier · Ômega Jóias","Desde nov 2023":"Since Nov 2023","Abertura e fechamento de caixa, controle de valores, atendimento ao cliente e organização da loja com a equipe.":"Opening and closing the register, cash control, customer service and keeping the store organized with the team.",
 "Aprendiz de assistente administrativo · TV Leste":"Administrative assistant apprentice · TV Leste","Mar a ago 2025":"Mar to Aug 2025","Recepção e atendimento ao público, controle de entrada e saída, arquivamento e digitalização de documentos e atendimento telefônico.":"Front desk and public service, visitor check-in, filing and scanning documents, and answering phones.",
@@ -287,29 +345,29 @@ const EN={"Início":"Home","Quem sou eu":"About me","Projetos":"Projects","Conta
 "Dados":"Data","Ferramentas":"Tools","Suporte e escritório":"Support and office","Pessoas":"People",
 "React, Vite, TanStack Query e Router, Tailwind CSS, HTML e CSS":"React, Vite, TanStack Query and Router, Tailwind CSS, HTML and CSS","Node.js, Express, TypeScript, C# com .NET e Windows Forms":"Node.js, Express, TypeScript, C# with .NET and Windows Forms","PostgreSQL, MySQL, Supabase, Neon, Drizzle ORM e políticas RLS":"PostgreSQL, MySQL, Supabase, Neon, Drizzle ORM and RLS policies","Git e GitHub, Vercel, Netlify e Scrum":"Git and GitHub, Vercel, Netlify and Scrum",
 "Windows, Pacote Office, Excel avançado, Power BI e manutenção de computadores":"Windows, Microsoft Office, advanced Excel, Power BI and computer maintenance","Atendimento ao cliente, trabalho em equipe, organização e ensino de informática básica":"Customer service, teamwork, organization and teaching basic computer skills",
-"O que eu já construí":"What I've built","Publicados":"Live","Em desenvolvimento":"In progress","Projetos que ainda estou construindo. Esta parte é atualizada conforme eles avançam.":"Projects I am still building. This part is updated as they move forward.","Sistemas completos, com banco de dados, login e regras de acesso. Cada um resolve o problema de alguém.":"Complete systems with a database, login and access rules. Each one solves someone's problem.",
-"Exercícios da faculdade em C#":"College exercises in C#","Meu negócio":"My business",
-"Ateliê de crochê sob encomenda que eu fundei em Governador Valadares. Para dar conta dos pedidos, criei o sistema de gestão que uso todos os dias.":"A made-to-order crochet studio I founded in Governador Valadares. To keep up with orders, I built the management system I use every day.",
+"O que eu já construí":"What I've built","Publicados":"Live","Em desenvolvimento":"In progress","Projetos em construção. Atualizo esta parte conforme eles avançam.":"Projects under construction. I update this part as they move forward.","Sistemas completos, com banco de dados, login e controle de acesso. Cada um nasceu de uma necessidade real.":"Complete systems with a database, login and access control. Each one started from a real need.",
+"Projetos da faculdade em C#":"College projects in C#","Meu negócio":"My business",
+"Ateliê de crochê sob encomenda que fundei em Governador Valadares. Para organizar os pedidos, criei o sistema de gestão que uso todos os dias.":"A made-to-order crochet studio I founded in Governador Valadares. To organize orders, I built the management system I use every day.",
 "Pedidos":"Orders","Quadro por etapa, sinal pago e prazo de cada encomenda.":"Board by stage, deposit and due date for every order.","Preço justo":"Fair pricing","Valor da hora, custo dos materiais e margem de lucro.":"Hourly rate, material cost and profit margin.",
 "Receitas e materiais":"Patterns and materials","Passo a passo das peças e estoque de fios.":"Step-by-step patterns and yarn stock.","Em alta":"Trending","Pesquisa automática de ideias de peças toda semana.":"An automated weekly search for new piece ideas.","Ver no Instagram":"See on Instagram",
-"Vamos":"Let's","conversar?":"talk?","Procuro estágio em desenvolvimento, suporte ou análise de sistemas em Governador Valadares e região. Vou adorar mostrar meus projetos funcionando.":"I'm looking for an internship in development, support or systems analysis in Governador Valadares and nearby. I'd love to show my projects running.",
-"Currículo":"Résumé","Baixar em PDF":"Download PDF","Paula Brêtas Alves · Sistemas de Informação · Univale":"Paula Brêtas Alves · Information Systems · Univale","Voltar ao início ↑":"Back to top ↑"};
+"Vamos":"Let's","conversar?":"talk?","Estou disponível para estágio em desenvolvimento, suporte ou análise de sistemas em Governador Valadares e região. Se quiser ver meus projetos funcionando, é só marcar uma conversa.":"I'm available for internships in development, support or systems analysis in Governador Valadares and nearby. If you'd like to see my projects running, let's set up a call.",
+"Currículo":"Résumé","Baixar em PDF":"Download PDF","Paula Brêtas Alves · Sistemas de Informação · Univale":"Paula Brêtas Alves · Information Systems · Univale","Voltar ao início ↑":"Back to top ↑","Pular":"Skip"};
 let lang='pt';try{lang=localStorage.getItem('pb-lang')||'pt'}catch(e){}
 const L=x=>x&&typeof x==='object'&&!Array.isArray(x)?(x[lang]||x.pt):x;
 const $=id=>document.getElementById(id);
 const nutri='<svg viewBox="0 0 300 190"><rect width="300" height="190" fill="#fff"/><text x="16" y="30" font-family="Hanken Grotesk,sans-serif" font-size="13" font-weight="700" fill="#b4461b">NutriEscola · Cantina</text><g font-family="Hanken Grotesk,sans-serif" font-size="11" fill="#3a2f33"><rect x="16" y="46" width="268" height="36" rx="9" fill="#fff3ea"/><circle cx="36" cy="64" r="9" fill="#8fd1ae"/><text x="54" y="68">Suco natural</text><rect x="236" y="56" width="36" height="16" rx="8" fill="#b4461b"/><rect x="16" y="90" width="268" height="36" rx="9" fill="#fff3ea"/><circle cx="36" cy="108" r="9" fill="#e2b35f"/><text x="54" y="112">Pão de queijo</text><rect x="236" y="100" width="36" height="16" rx="8" fill="#b4461b"/><rect x="16" y="134" width="268" height="36" rx="9" fill="#fff3ea"/><circle cx="36" cy="152" r="9" fill="#f2a1b4"/><text x="54" y="156">Salada de frutas</text><rect x="236" y="144" width="36" height="16" rx="8" fill="#b4461b"/></g></svg>';
 const P=[
- {img:'partilha',c:'#cfe3d7',m:{pt:'Front-end · Individual · Publicado',en:'Front-end · Solo · Live'},t:'Partilha',s:{pt:'Plataforma de campanhas de doação de alimentos para ONGs, abrigos e instituições.',en:'A food donation campaign platform for NGOs, shelters and charities.'},
-  cs:[[{pt:'O problema',en:'Problem'},{pt:'Instituições recebiam doações sem saber o que chegava, em que quantidade e com que validade.',en:'Charities received donations without knowing what was coming, how much, or when it expired.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Banco PostgreSQL com 5 tabelas, login com Supabase Auth, gatilho que cria o perfil no cadastro e políticas RLS para doador e administrador.',en:'A PostgreSQL database with 5 tables, Supabase Auth login, a trigger that creates the profile on sign-up and RLS policies for donors and admins.'}],[{pt:'Resultado',en:'Result'},{pt:'Sistema publicado: o doador registra item, quantidade e validade, e a coordenação confirma cada entrega.',en:'A live system: donors log item, quantity and expiry date, and coordinators confirm each delivery.'}]],
+ {img:'partilha',c:'#cfe3d7',m:{pt:'Front-end · Individual · Publicado',en:'Front-end · Solo · Live'},t:'Partilha',s:{pt:'Plataforma para ONGs, abrigos e instituições organizarem campanhas de doação de alimentos.',en:'A platform for NGOs, shelters and charities to run food donation campaigns.'},
+  cs:[[{pt:'O problema',en:'Problem'},{pt:'As instituições recebiam doações sem saber o que chegaria, em que quantidade e com que validade.',en:'Charities received donations without knowing what would arrive, how much, or when it expired.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Modelei o banco PostgreSQL (5 tabelas), implementei o login com Supabase Auth, criei um gatilho que gera o perfil no cadastro e regras de segurança (RLS) que separam doador e administrador.',en:'I modeled the PostgreSQL database (5 tables), built login with Supabase Auth, wrote a trigger that creates the profile on sign-up, and added security rules (RLS) that separate donors from admins.'}],[{pt:'Resultado',en:'Result'},{pt:'No ar na Vercel: o doador registra item, quantidade e validade, e a coordenação confirma cada entrega.',en:'Live on Vercel: donors log item, quantity and expiry date, and coordinators confirm each delivery.'}]],
   tg:['React','Vite','Supabase','PostgreSQL','TanStack Query','Vercel'],l:[[{pt:'Abrir o site',en:'Open the site'},'https://partilha-doacoes.vercel.app',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/partilha-doacoes']]},
  {img:'semijoias',c:'#efdcb8',m:{pt:'Sistema de gestão · Publicado',en:'Management system · Live'},t:{pt:'Sistema Semijoias',en:'Semijoias System'},s:{pt:'Sistema completo para revendedoras de semijoias, pensado para ser vendido como assinatura.',en:'A complete system for jewelry resellers, designed to be sold as a subscription.'},
-  cs:[[{pt:'O problema',en:'Problem'},{pt:'Revendedoras controlavam vendas, fiado, estoque e garantias no caderno, sem visão do mês.',en:'Resellers tracked sales, store credit, stock and warranties in notebooks, with no monthly overview.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Vendas com leitor de código de barras, estoque com margem de lucro, fiado com cobrança pelo WhatsApp, cartões de garantia, catálogo online com carrinho, perfis de ajudante com permissões e app instalável no celular.',en:'Sales with a barcode scanner, stock with profit margin, store credit with WhatsApp reminders, warranty cards, an online catalog with a cart, helper roles with permissions and an installable mobile app.'}],[{pt:'Resultado',en:'Result'},{pt:'Publicado na Cloudflare, com contas separadas por cliente, teste grátis de 30 dias e um painel só meu para administrar as assinaturas.',en:'Live on Cloudflare, with separate accounts per customer, a 30-day free trial and an admin panel for managing subscriptions.'}]],
+  cs:[[{pt:'O problema',en:'Problem'},{pt:'Revendedoras controlavam vendas, fiado, estoque e garantias no caderno, sem visão do mês.',en:'Resellers tracked sales, store credit, stock and warranties in notebooks, with no monthly overview.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Desenvolvi vendas com leitor de código de barras, estoque com margem de lucro, fiado com cobrança pelo WhatsApp, cartões de garantia, catálogo online com carrinho, perfis de ajudante com permissões e app instalável no celular.',en:'Sales with a barcode scanner, stock with profit margin, store credit with WhatsApp reminders, warranty cards, an online catalog with a cart, helper roles with permissions and an installable mobile app.'}],[{pt:'Resultado',en:'Result'},{pt:'No ar na Cloudflare, com uma conta separada para cada cliente, teste grátis de 30 dias e um painel administrativo para gerenciar as assinaturas.',en:'Live on Cloudflare, with a separate account for each customer, a 30-day free trial and an admin panel to manage subscriptions.'}]],
   tg:['TypeScript','React','TanStack Start','Supabase','PostgreSQL','Cloudflare'],ph:{pt:'Telas da primeira versão, com dados de exemplo.',en:'Screens from the first version, with sample data.'},l:[[{pt:'Abrir o site',en:'Open the site'},'https://sistema-semijoias.pbret.workers.dev',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/professional-website-refresh']]},
  {img:'noe',c:'#2b2627',dev:1,stage:{pt:'Usando no dia a dia, falta publicar a vitrine para clientes',en:'In daily use; the customer storefront is next'},m:{pt:'Projeto próprio · Meu negócio',en:'Own project · My business'},t:'Nó e Artes',s:{pt:'O sistema de gestão do meu ateliê de crochê sob encomenda, pensado a partir da minha rotina real.',en:'The management system for my made-to-order crochet studio, designed around my real routine.'},
-  cs:[[{pt:'O problema',en:'Problem'},{pt:'Pedidos, prazos, preço e materiais ficavam espalhados no caderno e nas conversas.',en:'Orders, deadlines, prices and materials were scattered across notebooks and chats.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Quadro de pedidos por etapa, calculadora de preço, receitas, estoque de fios e painel do mês. Tem dois recursos com IA: análise das referências das clientes e pesquisa semanal de tendências.',en:'An order board by stage, a price calculator, patterns, yarn stock and a monthly dashboard. It has two AI features: analyzing customer references and a weekly trend search.'}],[{pt:'Resultado',en:'Result'},{pt:'Já uso no dia a dia para aceitar pedidos com prazo realista e preço justo. Ainda não está publicado.',en:'I already use it daily to accept orders with realistic deadlines and fair prices. Not published yet.'}]],
+  cs:[[{pt:'O problema',en:'Problem'},{pt:'Pedidos, prazos, preços e materiais ficavam espalhados entre caderno e conversas de WhatsApp.',en:'Orders, deadlines, prices and materials were scattered across notebooks and chats.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Desenvolvi o quadro de pedidos por etapa, a calculadora de preço, as receitas, o estoque de fios e o painel do mês. Dois recursos usam IA: a análise das referências que as clientes mandam e uma pesquisa semanal de tendências.',en:'An order board by stage, a price calculator, patterns, yarn stock and a monthly dashboard. It has two AI features: analyzing customer references and a weekly trend search.'}],[{pt:'Resultado',en:'Result'},{pt:'Já uso no dia a dia para aceitar pedidos com prazo realista e preço justo. Ainda não está publicado.',en:'I already use it daily to accept orders with realistic deadlines and fair prices. Not published yet.'}]],
   n:{pt:'Mostro funcionando na entrevista.',en:'I can demo it live in an interview.'},tg:['HTML','CSS','JavaScript'],l:[]},
  {svg:1,dev:1,stage:{pt:'Primeira etapa entregue, validação com a escola na próxima',en:'First stage delivered; school validation is next'},c:'#f6d2bd',m:{pt:'Laboratório de Soluções Tecnológicas II · Em equipe',en:'Technology Solutions Lab II · Team project'},t:'NutriEscola',s:{pt:'Sistema de alimentação escolar. Minha equipe desenvolveu o módulo Cantina.',en:'A school meals system. My team built the Cafeteria module.'},
-  cs:[[{pt:'O problema',en:'Problem'},{pt:'A escola precisava organizar o que a cantina oferece e acompanhar a alimentação dos alunos.',en:'The school needed to organize what the cafeteria offers and follow what students eat.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Atuei como Scrum Master: conduzi o quadro, as entregas e o ritmo da equipe, além do levantamento de requisitos.',en:'I was the Scrum Master: I ran the board, deliveries and team pace, and gathered requirements.'}],[{pt:'Resultado',en:'Result'},{pt:'Entrega com relatório, apresentação e vídeo. A validação com a escola fica para a próxima etapa.',en:'Delivered with a report, a presentation and a video. Validation with the school is planned for the next stage.'}]],
+  cs:[[{pt:'O problema',en:'Problem'},{pt:'A escola precisava organizar o que a cantina oferece e acompanhar a alimentação dos alunos.',en:'The school needed to organize what the cafeteria offers and follow what students eat.'}],[{pt:'O que fiz',en:'What I did'},{pt:'Atuei como Scrum Master: conduzi o quadro de tarefas, as entregas e o ritmo da equipe, e participei do levantamento de requisitos.',en:'I was the Scrum Master: I ran the board, deliveries and team pace, and gathered requirements.'}],[{pt:'Resultado',en:'Result'},{pt:'Entrega com relatório, apresentação e vídeo. A validação com a escola fica para a próxima etapa.',en:'Delivered with a report, a presentation and a video. Validation with the school is planned for the next stage.'}]],
   tg:['Scrum',{pt:'Requisitos',en:'Requirements'},{pt:'Trabalho em equipe',en:'Teamwork'}],l:[]}
 ];
 const S=[[{pt:'Agenda de contatos',en:'Contact book'},{pt:'C#, Windows Forms e MySQL',en:'C#, Windows Forms and MySQL'},'AgendaWF'],[{pt:'Cadastro de veículos',en:'Vehicle registry'},{pt:'Camadas Model, BLL e DAL',en:'Model, BLL and DAL layers'},'Trabalho'],[{pt:'Cadastro de pessoas',en:'People registry'},{pt:'CRUD em C# com MySQL',en:'C# CRUD with MySQL'},'Aula09'],[{pt:'Exercícios de lógica',en:'Logic exercises'},{pt:'Algoritmos em C#',en:'Algorithms in C#'},'exercicios-faculdade']];
@@ -325,7 +383,7 @@ function observe(){
  els.forEach(e=>io.observe(e));
 }
 const devl={pt:'Em desenvolvimento',en:'In progress'},stl={pt:'Etapa atual',en:'Current stage'};
-const card=(p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div>'+(p.dev?'<span class="badge">'+L(devl)+'</span>':'')+'<div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3>'+(p.dev?'<p class="prog"><b>'+L(stl)+':</b> '+L(p.stage)+'</p>':'')+'<p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>';
+const card=(p,i)=>'<article class="case rv in'+(i%2?' alt':'')+'"><div class="shots" style="--c:'+p.c+'">'+(p.svg?fr(nutri):fr(im(p,1))+fr(im(p,2),' b2'))+'</div><div class="txt">'+(p.dev?'<span class="badge">'+L(devl)+'</span>':'')+'<div class="meta">'+L(p.m)+'</div><h3>'+L(p.t)+'</h3>'+(p.dev?'<p class="prog"><b>'+L(stl)+':</b> '+L(p.stage)+'</p>':'')+'<p class="sum">'+L(p.s)+'</p><div class="steps">'+p.cs.map(([a,b])=>'<div><b>'+L(a)+'</b><span>'+L(b)+'</span></div>').join('')+'</div><div class="tags">'+p.tg.map(t=>'<span>'+L(t)+'</span>').join('')+'</div>'+(p.img?'<p class="note">'+L(p.ph||sample)+(p.n?' '+L(p.n):'')+'</p>':'')+'<div class="acts">'+p.l.map(([a,h,x])=>'<a class="btn'+(x?' f':'')+'" href="'+h+'" target="_blank" rel="noopener">'+L(a)+(x?' ↗':'')+'</a>').join('')+'</div></div></article>';
 function cases(){
  $('cases').innerHTML=P.filter(p=>!p.dev).map(card).join('');
  $('dev').innerHTML=P.filter(p=>p.dev).map(card).join('');
@@ -353,7 +411,7 @@ function paint(){
  for(const [n,pt,en] of nodes)n.textContent=lang==='en'?en:pt;
  $('lang').textContent=lang==='en'?'PT':'EN';$('lang').setAttribute('aria-label',lang==='en'?'Mudar para português':'Switch to English');
  $('tick').innerHTML=tech.concat(tech).map(t=>'<span>'+t+'</span>').join('');
- cases();about();
+ cases();about();stagger();
  if(first){first=false;document.querySelectorAll('.case').forEach(e=>e.classList.remove('in'))}
  observe();
 }
@@ -368,6 +426,24 @@ const root=document.documentElement;let th=null;try{th=localStorage.getItem('pb-
 if(th)root.dataset.theme=th;
 const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 $('theme').addEventListener('click',()=>{root.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('pb-theme',root.dataset.theme)}catch(e){}});
+
+/* entrada, barra de progresso, escalonamento, parallax e inclinação */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(pointer: fine)').matches;
+const name='Paula Brêtas';$('nm').innerHTML=[...name].map((c,i)=>'<span style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>').join('');
+const intro=$('intro');let seenIntro=false;try{seenIntro=sessionStorage.getItem('pb-intro')==='1'}catch(e){}
+function endIntro(){if(intro.hidden||intro.classList.contains('out'))return;intro.classList.add('out');document.body.classList.remove('wait');try{sessionStorage.setItem('pb-intro','1')}catch(e){}setTimeout(()=>{intro.hidden=true},1150)}
+if(!RM&&!seenIntro&&!location.hash.slice(1).replace('inicio','')){intro.hidden=false;document.body.classList.add('wait');setTimeout(endIntro,2700);$('skip').addEventListener('click',endIntro);intro.addEventListener('click',endIntro)}
+const bar=$('topbar');let tk=false;
+addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const h=document.documentElement;bar.style.setProperty('--p',(h.scrollTop/(h.scrollHeight-innerHeight||1)).toFixed(4));tk=false})},{passive:true});
+function stagger(){document.querySelectorAll('.flow,.cards,.sk,.chips,.feat,.cg,.small,.tags,.steps').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('st');c.style.setProperty('--i',Math.min(i,12))}))}
+if(FINE&&!RM){
+ const hero=$('inicio'),ring=document.querySelector('.ring'),bl=document.querySelectorAll('.blob');
+ hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ring.style.translate=(x*18)+'px '+(y*18)+'px';bl.forEach((b,i)=>b.style.translate=(x*(i?-50:40))+'px '+(y*(i?-40:30))+'px')});
+ hero.addEventListener('pointerleave',()=>{ring.style.translate='';bl.forEach(b=>b.style.translate='')});
+ document.addEventListener('pointermove',e=>{const s=e.target.closest&&e.target.closest('.shots');if(!s)return;const f=s.firstElementChild,r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;f.style.transform='perspective(1000px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) scale(1.02)'});
+ document.addEventListener('pointerout',e=>{const s=e.target.closest&&e.target.closest('.shots');if(s&&!s.contains(e.relatedTarget))s.firstElementChild.style.transform=''});
+ const noe=$('no-e-artes');noe.addEventListener('pointermove',e=>{const r=noe.getBoundingClientRect();noe.style.setProperty('--sx',(e.clientX-r.left)+'px');noe.style.setProperty('--sy',(e.clientY-r.top)+'px')});
+}
 paint();
 }
 </script>
