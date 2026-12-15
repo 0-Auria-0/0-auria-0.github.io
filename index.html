@@ -6,7 +6,7 @@
 <title>Portfólio Paula Brêtas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Lora:ital,wght@0,600;1,400&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--paper:light-dark(#f6f1eb,#141012);--paper2:light-dark(#efe6dc,#1d171a);--ink:light-dark(#171314,#f3e9e6);--soft:light-dark(#6f6266,#bfaeb2);--line:light-dark(#d9ccc2,#3a2f33);--blush:light-dark(#ecccc6,#3b2a2d);--wine:light-dark(#6e1f33,#d98a9b);--deep:light-dark(#171314,#0c090a);--onDeep:#f3e9e6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -55,20 +55,20 @@ a{color:inherit}
 <main>
 <!-- ============ INÍCIO ============ -->
 <style>
-.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:end}
-.hero h1{font-size:clamp(60px,10.5vw,150px);line-height:.92}
-.hero h1 i{font-style:normal;color:var(--wine)}
-.intro{font-size:clamp(19px,1.8vw,22px);line-height:1.5;max-width:34ch;margin:26px 0 30px}
-.acts{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(36px,5vw,72px)}
-.archbox{position:relative;align-self:stretch;display:flex;align-items:flex-end}
-.arch{width:100%;aspect-ratio:4/5;max-height:620px;border-radius:999px 999px 0 0;background:var(--blush);overflow:hidden;position:relative}
-.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.seal{position:absolute;left:-46px;top:14%;width:132px;height:132px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center}
-.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
-.seal b{font:400 30px Gloock,serif}
-@keyframes spin{to{transform:rotate(360deg)}}
-.tick{background:var(--deep);color:var(--onDeep);overflow:hidden;padding:18px 0;white-space:nowrap}
+.hero{background:#121011;color:#f3ead9;padding-top:clamp(44px,6vw,88px);padding-bottom:clamp(44px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
+.pf{margin:0;width:100%;max-width:460px;justify-self:center}
+.pf .ph{border:1.5px solid #c9a45c;padding:clamp(8px,1vw,12px);background:#1a1617}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%}
+.pf figcaption{margin-top:18px;text-align:center;color:#c9a45c;font:600 13px/1.4 "Hanken Grotesk",sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.hello{font:italic 400 clamp(30px,3.6vw,46px)/1.1 Lora,Georgia,serif;margin:0;color:#e9dcc6}
+.hero h1{font:600 clamp(48px,6vw,84px)/1.02 Lora,Georgia,serif;letter-spacing:-.015em;margin:6px 0 0;color:#f6efe3}
+.hero .role{margin:22px 0 0;color:#c9a45c;font-weight:600;font-size:16px}
+.intro{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:38ch;margin:16px 0 32px;color:#d9cdbb}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn{border-color:#c9a45c;color:#f3ead9}.hero .btn:hover{background:#c9a45c;color:#121011}
+.hero .btn.f{background:#c9a45c;color:#121011;border-color:#c9a45c}.hero .btn.f:hover{background:#f3ead9;border-color:#f3ead9}
+.tick{border-top:1px solid #c9a45c55;background:var(--deep);color:var(--onDeep);overflow:hidden;padding:18px 0;white-space:nowrap}
 .tick div{display:inline-flex;gap:38px;animation:mv 38s linear infinite;padding-left:38px;font:400 24px Gloock,serif}
 .tick span::after{content:"✦";margin-left:38px;color:#d98a9b;font-size:16px;vertical-align:middle}
 @keyframes mv{to{transform:translateX(-50%)}}
@@ -79,28 +79,24 @@ a{color:inherit}
 .door b{font:400 clamp(32px,3.4vw,44px)/1.05 Gloock,serif;display:block;margin:10px 0}
 .door p{margin:0;font-size:16px;opacity:.85}
 .door .ar{font-size:26px;align-self:flex-end}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.archbox{max-width:440px;margin-inline:auto;width:100%}.seal{left:-8px;width:112px;height:112px}.doors{grid-template-columns:1fr}.door{min-height:190px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}.pf{max-width:400px;width:100%}.intro{margin-inline:auto}.acts{justify-content:center}.doors{grid-template-columns:1fr}.door{min-height:190px}}
 </style>
 <div class="page" data-page="inicio">
   <section class="band hero">
     <div class="wrap">
+      <figure class="pf">
+        <div class="ph"><img src="img/paula.jpg" alt="Foto de Paula Brêtas" width="880" height="1100"></div>
+        <figcaption>Portfólio de Paula Brêtas</figcaption>
+      </figure>
       <div>
-        <p class="kick">Estudante de Sistemas de Informação · Desenvolvedora web</p>
-        <h1>Paula<br><i>Brêtas</i> Alves</h1>
+        <p class="hello">Muito prazer,</p>
+        <h1>eu sou a Paula</h1>
+        <p class="role">Estudante de Sistemas de Informação · Desenvolvedora web</p>
         <p class="intro">Eu crio sistemas web completos, do banco de dados à tela, para problemas de gente de verdade.</p>
         <div class="acts">
           <a class="btn f" href="#projetos">Ver projetos</a>
           <a class="btn" href="#sobre">Sobre mim</a>
           <a class="btn" href="https://github.com/0-Auria-0">GitHub</a>
-        </div>
-      </div>
-      <div class="archbox">
-        <div class="arch">
-          <img src="img/paula.jpg" alt="Foto de Paula Brêtas" width="880" height="1100">
-        </div>
-        <div class="seal">
-          <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="c" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="#fff"><textPath href="#c" textLength="306" lengthAdjust="spacingAndGlyphs">disponível para estágio · Valadares · MG · </textPath></text></svg>
-          <b>PB</b>
         </div>
       </div>
     </div>
@@ -374,7 +370,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <script>
 {
 const EN={"Início":"Home","Sobre mim":"About me","Projetos":"Projects","Contato":"Contact","Sobre":"About",
-"Estudante de Sistemas de Informação · Desenvolvedora web":"Information Systems student · Web developer",
+"Estudante de Sistemas de Informação · Desenvolvedora web":"Information Systems student · Web developer","Muito prazer,":"Nice to meet you,","eu sou a Paula":"I'm Paula","Portfólio de Paula Brêtas":"Paula Brêtas portfolio",
 "Eu crio sistemas web completos, do banco de dados à tela, para problemas de gente de verdade.":"I build complete web systems, from the database to the screen, for real people's problems.",
 "Ver projetos":"See projects","Por onde começar":"Where to start","Conheça meu trabalho":"Get to know my work","Quem eu sou":"Who I am",
 "Formação, experiência e como eu trabalho.":"Education, experience and how I work.","4 sistemas completos":"4 complete systems",
