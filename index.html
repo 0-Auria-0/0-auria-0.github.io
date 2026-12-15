@@ -63,7 +63,7 @@ a{color:inherit}
 .acts{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(36px,5vw,72px)}
 .archbox{position:relative;align-self:stretch;display:flex;align-items:flex-end}
 .arch{width:100%;aspect-ratio:4/5;max-height:620px;border-radius:999px 999px 0 0;background:var(--blush);overflow:hidden;position:relative}
-.arch svg{position:absolute;inset:auto 0 0 0;width:100%;height:auto}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:45% 30%}
 .seal{position:absolute;left:-46px;top:14%;width:132px;height:132px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center}
 .seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
 .seal b{font:400 30px Gloock,serif}
@@ -94,45 +94,12 @@ a{color:inherit}
           <a class="btn" href="https://github.com/0-Auria-0">GitHub</a>
         </div>
       </div>
-      <div class="archbox" aria-hidden="true">
+      <div class="archbox">
         <div class="arch">
-          <svg viewBox="0 0 400 420">
-            <defs>
-              <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#6e1f33" opacity=".22"/></pattern>
-              <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdfb"/><stop offset="1" stop-color="#f6e9e6"/></linearGradient>
-              <linearGradient id="yarn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4566e"/><stop offset="1" stop-color="#6e1f33"/></linearGradient>
-              <clipPath id="ball"><circle cx="300" cy="352" r="56"/></clipPath>
-            </defs>
-            <circle cx="200" cy="150" r="140" fill="url(#dots)"/>
-            <rect x="0" y="388" width="400" height="40" fill="#d8b0a8"/>
-            <path d="M60 300c0-20 10-30 24-30s24 10 24 30v88H60z" fill="#f6f1eb"/>
-            <path d="M84 270c-6-50-30-80-44-96M84 270c4-60 20-96 38-118M84 270c-2-40 0-70 4-90" stroke="#6f4a3e" stroke-width="2.2" fill="none"/>
-            <ellipse cx="40" cy="172" rx="10" ry="16" fill="#c4566e" transform="rotate(-30 40 172)"/>
-            <ellipse cx="122" cy="150" rx="9" ry="15" fill="#f6f1eb" transform="rotate(28 122 150)"/>
-            <ellipse cx="88" cy="178" rx="8" ry="13" fill="#6e1f33"/>
-            <rect x="128" y="196" width="230" height="150" rx="10" fill="#171314"/>
-            <rect x="137" y="205" width="212" height="132" rx="4" fill="url(#scr)"/>
-            <rect x="151" y="220" width="70" height="9" rx="4.5" fill="#6e1f33"/>
-            <rect x="151" y="236" width="110" height="6" rx="3" fill="#d9ccc2"/>
-            <rect x="151" y="256" width="88" height="62" rx="6" fill="#ecccc6"/>
-            <path d="M159 308c10-18 22-22 34-12s22 6 38-8v32h-72z" fill="#c4566e"/>
-            <rect x="248" y="256" width="88" height="10" rx="5" fill="#171314"/>
-            <rect x="248" y="272" width="64" height="6" rx="3" fill="#d9ccc2"/>
-            <rect x="248" y="284" width="74" height="6" rx="3" fill="#d9ccc2"/>
-            <rect x="248" y="302" width="60" height="16" rx="8" fill="#6e1f33"/>
-            <path d="M104 346h278l-16 20H120z" fill="#2a2224"/>
-            <rect x="104" y="342" width="278" height="7" rx="3.5" fill="#3a2f33"/>
-            <rect x="36" y="330" width="44" height="54" rx="8" fill="#171314"/>
-            <path d="M80 344c16 0 16 26 0 26" stroke="#171314" stroke-width="6" fill="none"/>
-            <path d="M50 318c-4-8 4-12 0-20M64 318c-4-8 4-12 0-20" stroke="#f6f1eb" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M252 360c-26 10-60 2-84 18" stroke="#c4566e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <circle cx="300" cy="352" r="56" fill="url(#yarn)"/>
-            <g clip-path="url(#ball)" fill="none" stroke="#f6f1eb" stroke-width="2" opacity=".45"><path d="M246 328c36 8 74 36 100 74"/><path d="M248 350c36 6 70 28 90 60"/><path d="M256 306c36 18 64 46 84 84"/><path d="M352 316c-36 6-72 36-86 78"/></g>
-            <rect x="330" y="250" width="8" height="132" rx="4" transform="rotate(22 334 316)" fill="#e2b35f"/>
-          </svg>
+          <img src="img/paula.jpg" alt="Foto de Paula Brêtas" width="900" height="921">
         </div>
         <div class="seal">
-          <svg viewBox="0 0 132 132"><defs><path id="c" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="#fff"><textPath href="#c" textLength="306" lengthAdjust="spacingAndGlyphs">disponível para estágio · Valadares · MG · </textPath></text></svg>
+          <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="c" d="M66 66m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs><text font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="#fff"><textPath href="#c" textLength="306" lengthAdjust="spacingAndGlyphs">disponível para estágio · Valadares · MG · </textPath></text></svg>
           <b>PB</b>
         </div>
       </div>
@@ -184,7 +151,7 @@ a{color:inherit}
 .aiu div{padding:18px 0;border-top:1px solid #f3e9e633}
 .aiu b{display:block;font-weight:600;margin-bottom:2px}
 .aiu span{color:#cdbfc2;font-size:16px}
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
 .skills h3{font:700 15px "Hanken Grotesk",sans-serif;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
 .skills p{margin:0;color:var(--soft);font-size:16px}
 @media(max-width:860px){.two,.aibox{grid-template-columns:1fr}.flow,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.flow div{padding-bottom:16px}}
@@ -213,9 +180,13 @@ a{color:inherit}
       <div><p class="kick">Trajetória</p><h2>Experiência e formação</h2></div>
       <ol class="rows">
         <li><b>Desenvolvimento de sites</b><em>Atual</em><p>Crio e mantenho sites e sistemas web.</p></li>
+        <li><b>Operadora de caixa · Ômega Jóias</b><em>Desde nov 2023</em><p>Abertura e fechamento de caixa, controle de valores, atendimento ao cliente e organização da loja com a equipe.</p></li>
+        <li><b>Aprendiz de assistente administrativo · TV Leste</b><em>Mar a ago 2025</em><p>Recepção e atendimento ao público, controle de entrada e saída, arquivamento e digitalização de documentos e atendimento telefônico.</p></li>
         <li><b>Fundadora da Nó e Artes</b><em>Empreendedora</em><p>Negócio próprio de crochê sob encomenda, com sistema de gestão feito por mim.</p></li>
         <li><b>Scrum Master no NutriEscola</b><em>Univale</em><p>Conduzo o quadro, as entregas e o ritmo da equipe no Laboratório de Soluções Tecnológicas II.</p></li>
-        <li><b>Bacharelado em Sistemas de Informação</b><em>5º período</em><p>Front-end, banco de dados, programação em C# e laboratórios de soluções tecnológicas.</p></li>
+        <li><b>Bacharelado em Sistemas de Informação</b><em>5º período</em><p>Univale, modalidade híbrida. Banco de dados, lógica de programação, algoritmos, redes de computadores, engenharia de software e front-end.</p></li>
+        <li><b>Tecnologia e Informática Avançada</b><em>Via Certa · 2024</em><p>Windows, Word, PowerPoint, Excel básico e avançado, Power BI e manutenção de computadores.</p></li>
+        <li><b>Marketing, vendas e empreendedorismo</b><em>Cefop · 2023</em><p>Marketing pessoal, telemarketing e vendas, propaganda e marketing, empreendedorismo.</p></li>
       </ol>
     </div>
   </section>
@@ -227,6 +198,8 @@ a{color:inherit}
         <div><h3>Back-end</h3><p>Node.js, Express, TypeScript, C# com .NET e Windows Forms</p></div>
         <div><h3>Dados</h3><p>PostgreSQL, MySQL, Supabase, Neon, Drizzle ORM e políticas RLS</p></div>
         <div><h3>Ferramentas</h3><p>Git e GitHub, Vercel, Netlify e Scrum</p></div>
+        <div><h3>Suporte e escritório</h3><p>Windows, Pacote Office, Excel avançado, Power BI e manutenção de computadores</p></div>
+        <div><h3>Pessoas</h3><p>Atendimento ao cliente, trabalho em equipe, organização e ensino de informática básica</p></div>
       </div>
       <div class="acts" style="margin-top:44px;padding:0"><a class="btn f" href="#projetos">Ver meus projetos</a><a class="btn" href="curriculo.pdf" target="_blank" rel="noopener">Baixar currículo</a><a class="btn" href="#contato">Falar comigo</a></div>
     </div>
@@ -436,7 +409,17 @@ const EN={"Início":"Home","Sobre mim":"About me","Projetos":"Projects","Contato
 "Painel do mês":"Monthly dashboard","Recebido, despesas, próximas entregas e lista do que fazer.":"Income, expenses, upcoming deliveries and a to-do list.",
 "Ver estudo de caso":"See case study","Vamos":"Let's","conversar?":"talk?",
 "Procuro estágio em desenvolvimento, suporte ou análise de sistemas em Governador Valadares e região. Vou adorar mostrar meus projetos funcionando.":"I'm looking for an internship in development, support or systems analysis in Governador Valadares and nearby. I'd love to show my projects running.",
-"Baixar currículo em PDF":"Download résumé (PDF)","Paula Brêtas Alves · Sistemas de Informação · Univale":"Paula Brêtas Alves · Information Systems · Univale"};
+"Baixar currículo em PDF":"Download résumé (PDF)","Operadora de caixa · Ômega Jóias":"Cashier · Ômega Jóias","Desde nov 2023":"Since Nov 2023",
+"Abertura e fechamento de caixa, controle de valores, atendimento ao cliente e organização da loja com a equipe.":"Opening and closing the register, cash control, customer service and keeping the store organized with the team.",
+"Aprendiz de assistente administrativo · TV Leste":"Administrative assistant apprentice · TV Leste","Mar a ago 2025":"Mar to Aug 2025",
+"Recepção e atendimento ao público, controle de entrada e saída, arquivamento e digitalização de documentos e atendimento telefônico.":"Front desk and public service, visitor check-in, filing and scanning documents, and answering phones.",
+"Univale, modalidade híbrida. Banco de dados, lógica de programação, algoritmos, redes de computadores, engenharia de software e front-end.":"Univale, hybrid program. Databases, programming logic, algorithms, computer networks, software engineering and front-end.",
+"Tecnologia e Informática Avançada":"Advanced Technology and IT course","Via Certa · 2024":"Via Certa · 2024",
+"Windows, Word, PowerPoint, Excel básico e avançado, Power BI e manutenção de computadores.":"Windows, Word, PowerPoint, basic and advanced Excel, Power BI and computer maintenance.",
+"Marketing, vendas e empreendedorismo":"Marketing, sales and entrepreneurship","Cefop · 2023":"Cefop · 2023",
+"Marketing pessoal, telemarketing e vendas, propaganda e marketing, empreendedorismo.":"Personal branding, telemarketing and sales, advertising and marketing, entrepreneurship.",
+"Suporte e escritório":"Support and office","Windows, Pacote Office, Excel avançado, Power BI e manutenção de computadores":"Windows, Microsoft Office, advanced Excel, Power BI and computer maintenance",
+"Pessoas":"People","Atendimento ao cliente, trabalho em equipe, organização e ensino de informática básica":"Customer service, teamwork, organization and teaching basic computer skills","Paula Brêtas Alves · Sistemas de Informação · Univale":"Paula Brêtas Alves · Information Systems · Univale"};
 let lang='pt';try{lang=localStorage.getItem('pb-lang')||'pt'}catch(e){}
 const L=x=>x&&typeof x==='object'&&!Array.isArray(x)?(x[lang]||x.pt):x;
 const T={sample:{pt:'Telas reais do sistema, com dados de exemplo.',en:'Real screens from the system, with sample data.'},back:{pt:'← Todos os projetos',en:'← All projects'},next:{pt:'Próximo projeto →',en:'Next project →'},
