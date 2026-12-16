@@ -223,9 +223,9 @@ img{display:block;max-width:100%}
 
 <section class="sec" id="projetos">
   <div class="wrap">
-    <div class="title rv"><span class="hand" data-en="made by me">feitos por mim</span><h2 data-en="Projects">Projetos</h2><p data-en="Complete systems with a database, login and access control. Each one came from a real need.">Sistemas completos, com banco de dados, login e controle de acesso. Cada um nasceu de uma necessidade real.</p></div>
+    <div class="title rv"><span class="hand" data-en="already live">já publicados</span><h2 data-en="Projects">Projetos</h2><p data-en="Complete systems with a database, login and access control. Each one came from a real need.">Sistemas completos, com banco de dados, login e controle de acesso. Cada um nasceu de uma necessidade real.</p></div>
     <div id="live"></div>
-    <div class="title rv" style="margin-bottom:44px"><span class="hand" data-en="still on the needles">ainda na agulha</span><h2 style="font-size:clamp(32px,4vw,48px)" data-en="In progress">Em andamento</h2></div>
+    <div class="title rv" style="margin-bottom:44px"><span class="hand" data-en="what I'm building now">o que estou desenvolvendo agora</span><h2 style="font-size:clamp(32px,4vw,48px)" data-en="In development">Em desenvolvimento</h2></div>
     <div class="board" id="dev"></div>
     <div class="repos rv" id="repos"></div>
   </div>
@@ -235,7 +235,7 @@ img{display:block;max-width:100%}
 
 <section class="sec" id="habilidades">
   <div class="wrap">
-    <div class="title rv"><span class="hand" data-en="my sewing box">minha caixa de costura</span><h2 data-en="Skills">Habilidades</h2><p data-en="Grouped by how much I use them. Under each one, the project where it shows up.">Separadas pelo quanto eu uso. Embaixo de cada uma, o projeto onde ela aparece.</p></div>
+    <div class="title rv"><span class="hand" data-en="what I know how to use">o que eu sei usar</span><h2 data-en="Skills">Habilidades</h2><p data-en="Grouped by how much I use them. Under each one, the project where it shows up.">Separadas pelo quanto eu uso. Embaixo de cada uma, o projeto onde ela aparece.</p></div>
     <div class="drawers rv" id="skills"></div>
   </div>
 </section>
@@ -340,7 +340,7 @@ const nutri='<svg viewBox="0 0 300 190" role="img" aria-label="Módulo Cantina d
 
 const labels=a=>'<div class="labels">'+a.map(x=>'<span>'+L(x)+'</span>').join('')+'</div>';
 const im=(p,n)=>'<img src="img/'+p.img+'-'+n+'.jpg" alt="'+L(p.t)+'" width="1600" height="1000" loading="lazy">';
-const smp={pt:'Telas reais com dados de exemplo.',en:'Real screens with sample data.'},devL={pt:'em andamento',en:'in progress'},stL={pt:'Etapa atual:',en:'Current stage:'},repL={pt:'e alguns exercícios da faculdade',en:'plus a few college exercises'};
+const smp={pt:'Telas reais com dados de exemplo.',en:'Real screens with sample data.'},devL={pt:'em desenvolvimento',en:'in development'},stL={pt:'Etapa atual:',en:'Current stage:'},repL={pt:'e alguns exercícios da faculdade',en:'plus a few college exercises'};
 const used=n=>P.filter(p=>p.tg.some(x=>x===n||(n==='SQL'&&x==='PostgreSQL'))).map(p=>L(p.t)).concat(D.filter(p=>p.tg.includes(n)).map(p=>p.t)).join(' · ')||L(XU[n]||'');
 
 function render(){
