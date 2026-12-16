@@ -110,6 +110,7 @@ a{color:inherit}
 .hero{min-height:calc(100svh - 69px);display:grid;place-items:center;text-align:center;padding-block:clamp(40px,6vw,72px);padding-inline:max(5vw,18px);background:radial-gradient(ellipse 70% 55% at 50% 38%,var(--blush),transparent 70%)}
 .hero{position:relative;overflow:hidden}
 .hero>div{position:relative;z-index:1}
+.hstack{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px auto 0;max-width:640px}.hstack span{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;padding:6px 12px 6px 8px;border-radius:999px;background:var(--paper2);border:1px solid var(--line)}.hstack img{width:20px;height:20px;padding:2px;border-radius:6px;background:#fff}.hstack a{font-size:14px;font-weight:600;color:var(--wine);padding:6px 4px;align-self:center}
 .blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;display:none}
 @media(min-width:861px) and (pointer:fine){.blob{display:block}}
 .b1{width:520px;height:520px;left:-140px;top:8%;background:radial-gradient(circle,#e8b9b080,transparent 65%);animation:fl1 14s ease-in-out infinite}
@@ -142,7 +143,6 @@ a{color:inherit}
 @keyframes mv{to{transform:translateX(-50%)}}
 </style>
 <section class="hero" id="inicio">
-  <span class="blob b1" aria-hidden="true"></span><span class="blob b2" aria-hidden="true"></span>
   <div>
     <p class="label hi d1">Portfólio de Paula Brêtas</p>
     <div class="ring hi d2"><img src="img/paula-brasil.jpg" alt="Foto de Paula Brêtas" width="800" height="800"></div>
@@ -151,11 +151,11 @@ a{color:inherit}
     <p class="role hi d5">Desenvolvedora Full Stack · Estudante de Sistemas de Informação</p>
     <p class="intro hi d5">Crio sistemas web completos, do banco de dados à interface. Dois deles já estão no ar e podem ser testados aqui.</p>
     <div class="acts hi d6"><a class="btn f" href="#projetos">Ver projetos</a><a class="btn" href="curriculo.pdf" target="_blank" rel="noopener">Baixar currículo</a><a class="btn" href="#contato">Entrar em contato</a></div>
+    <div class="hstack hi d6" aria-label="Tecnologias principais"><span><img src="img/stack/react.svg" alt="" width="20" height="20">React</span><span><img src="img/stack/typescript.svg" alt="" width="20" height="20">TypeScript</span><span><img src="img/stack/nodejs.svg" alt="" width="20" height="20">Node.js</span><span><img src="img/stack/postgresql.svg" alt="" width="20" height="20">PostgreSQL</span><span><img src="img/stack/supabase.svg" alt="" width="20" height="20">Supabase</span><span><img src="img/stack/git.svg" alt="" width="20" height="20">Git</span><a href="#habilidades">ver todas</a></div>
     <p class="avail hi d6"><b></b>Disponível para estágio · Governador Valadares, MG</p>
     <a class="down hi" href="#sobre" aria-label="Descer para Quem sou eu">↓</a>
   </div>
 </section>
-<div class="tick" aria-label="Tecnologias que uso"><div id="tick"></div></div>
 
 <style>
 .about .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:end}
@@ -184,13 +184,8 @@ a{color:inherit}
 <section class="band about" id="sobre">
   <div class="wrap">
     <div class="top2 rv">
-      <div><p class="kick">Quem sou eu</p><p class="quote">Gosto de transformar <em>problemas reais</em> em sistemas que funcionam.</p></div>
-      <p class="lead">Sou desenvolvedora full stack e estou no 5º período de Sistemas de Informação na Univale, em Governador Valadares. Busco um estágio em desenvolvimento, suporte ou análise de sistemas, onde eu possa contribuir desde o início e aprender com um time experiente.</p>
-    </div>
-    <div class="flow rv">
-      <div><b>Entender</b><span>Converso com quem vai usar o sistema e entendo o problema antes de escrever código.</span></div>
-      <div><b>Modelar</b><span>Modelo o banco de dados e defino quem pode ver e alterar cada informação.</span></div>
-      <div><b>Construir</b><span>Desenvolvo a API e a interface, testo no computador e no celular e coloco no ar.</span></div>
+      <div><p class="kick">Quem sou eu</p><p class="quote">Estudo, trabalho no comércio e programo nas horas livres.</p></div>
+      <p class="lead">Estou no 5º período de Sistemas de Informação na Univale e trabalho como operadora de caixa na Ômega Jóias. Nas horas livres, faço sistemas para problemas que vejo de perto: campanhas de doação, estoque de semijoias, encomendas de crochê. Quero um estágio em desenvolvimento ou suporte aqui em Governador Valadares.</p>
     </div>
     <div class="cols">
       <div class="rv"><h3>Experiência</h3><div class="cards" id="exp"></div></div>
@@ -355,8 +350,8 @@ const EN={"Início":"Home","Quem sou eu":"About me","Projetos":"Projects","Conta
 "Desenvolvedora Full Stack · Estudante de Sistemas de Informação":"Full Stack Developer · Information Systems student","Competências":"Skills",
 "Crio sistemas web completos, do banco de dados à interface. Dois deles já estão no ar e podem ser testados aqui.":"I build complete web systems, from the database to the interface. Two of them are live and you can try them here.",
 "Ver projetos":"See projects","Baixar currículo":"Download résumé","Disponível para estágio · Governador Valadares, MG":"Open to internships · Governador Valadares, Brazil","Entrar em contato":"Get in touch",
-"Gosto de transformar":"I like turning","problemas reais":"real problems","em sistemas que funcionam.":"into systems that work.",
-"Sou desenvolvedora full stack e estou no 5º período de Sistemas de Informação na Univale, em Governador Valadares. Busco um estágio em desenvolvimento, suporte ou análise de sistemas, onde eu possa contribuir desde o início e aprender com um time experiente.":"I'm a full stack developer in the fifth semester of Information Systems at Univale, in Governador Valadares, Brazil. I'm looking for an internship in development, support or systems analysis where I can contribute from day one and learn from an experienced team.",
+"Estudo, trabalho no comércio e programo nas horas livres.":"I study, work in retail and code in my free time.","ver todas":"see all","problemas reais":"real problems","em sistemas que funcionam.":"into systems that work.",
+"Estou no 5º período de Sistemas de Informação na Univale e trabalho como operadora de caixa na Ômega Jóias. Nas horas livres, faço sistemas para problemas que vejo de perto: campanhas de doação, estoque de semijoias, encomendas de crochê. Quero um estágio em desenvolvimento ou suporte aqui em Governador Valadares.":"I'm in the fifth semester of Information Systems at Univale and work as a cashier at Ômega Jóias. In my free time I build systems for problems I see up close: donation campaigns, a jewelry stock, crochet orders. I'm looking for an internship in development or IT support here in Governador Valadares.",
 "Entender":"Understand","Converso com quem vai usar o sistema e entendo o problema antes de escrever código.":"I talk to the people who will use the system and understand the problem before writing code.",
 "Modelar":"Model","Modelo o banco de dados e defino quem pode ver e alterar cada informação.":"I model the database and define who can see and change each piece of data.",
 "Construir":"Build","Desenvolvo a API e a interface, testo no computador e no celular e coloco no ar.":"I build the API and the interface, test on desktop and mobile, and ship it.",
@@ -443,7 +438,7 @@ function paint(){
  document.documentElement.lang=lang==='en'?'en':'pt-BR';
  for(const [n,pt,en] of nodes)n.textContent=lang==='en'?en:pt;
  $('lang').textContent=lang==='en'?'PT':'EN';$('lang').setAttribute('aria-label',lang==='en'?'Mudar para português':'Switch to English');
- $('tick').innerHTML=tech.concat(tech).map(t=>'<span>'+t+'</span>').join('');
+ 
  cases();about();stagger();
  if(first){first=false;document.querySelectorAll('.case').forEach(e=>e.classList.remove('in'))}
  observe();
@@ -465,11 +460,11 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia(
 const name='Paula Brêtas';$('nm').innerHTML=[...name].map((c,i)=>'<span style="--i:'+i+'">'+(c===' '?'&nbsp;':c)+'</span>').join('');
 const intro=$('intro');let seenIntro=false;try{seenIntro=sessionStorage.getItem('pb-intro')==='1'}catch(e){}
 function endIntro(){if(intro.hidden||intro.classList.contains('out'))return;intro.classList.add('out');document.body.classList.remove('wait');try{sessionStorage.setItem('pb-intro','1')}catch(e){}setTimeout(()=>{intro.hidden=true},1150)}
-if(!RM&&!seenIntro&&!location.hash.slice(1).replace('inicio','')){intro.hidden=false;document.body.classList.add('wait');setTimeout(endIntro,2700);$('skip').addEventListener('click',endIntro);intro.addEventListener('click',endIntro)}
+if(false&&!RM&&!seenIntro&&!location.hash.slice(1).replace('inicio','')){intro.hidden=false;document.body.classList.add('wait');setTimeout(endIntro,2700);$('skip').addEventListener('click',endIntro);intro.addEventListener('click',endIntro)}
 const bar=$('topbar');let tk=false;
 addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const h=document.documentElement;bar.style.setProperty('--p',(h.scrollTop/(h.scrollHeight-innerHeight||1)).toFixed(4));tk=false})},{passive:true});
 function stagger(){document.querySelectorAll('.flow,.cards,.tiles,.also,.chips,.feat,.cg,.small,.tags,.steps').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('st');c.style.setProperty('--i',Math.min(i,12))}))}
-if(FINE&&!RM){
+if(false){
  const hero=$('inicio'),ring=document.querySelector('.ring'),bl=document.querySelectorAll('.blob');
  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ring.style.translate=(x*18)+'px '+(y*18)+'px';bl.forEach((b,i)=>b.style.translate=(x*(i?-50:40))+'px '+(y*(i?-40:30))+'px')});
  hero.addEventListener('pointerleave',()=>{ring.style.translate='';bl.forEach(b=>b.style.translate='')});
