@@ -312,7 +312,7 @@ body.wait{overflow:hidden}
 
 <section class="sec" id="no-e-artes">
   <div class="wrap noe">
-    <div class="shot rv"><div class="print"><span class="tape t1" aria-hidden="true"></span><img src="img/noe-2.jpg" alt="Quadro de pedidos do sistema Nó e Artes" width="1600" loading="lazy"></div></div>
+    <div class="shot rv"><div class="print"><span class="tape t1" aria-hidden="true"></span><img src="img/noe-2.jpg" alt="Quadro de pedidos do sistema Nó e Artes, com dados de exemplo" width="1600" loading="lazy"></div></div>
     <div class="rv">
       <span class="hand" data-en="my own business">meu negócio</span>
       <h2>Nó e Artes</h2>
@@ -321,9 +321,10 @@ body.wait{overflow:hidden}
         <li data-en-html="<b>Orders:</b> board by stage, deposit paid and deadline."><b>Pedidos:</b> quadro por etapa, sinal pago e prazo.</li>
         <li data-en-html="<b>Fair price:</b> hourly rate, materials and margin."><b>Preço justo:</b> valor da hora, materiais e margem.</li>
         <li data-en-html="<b>Patterns and yarn:</b> step by step and yarn stock."><b>Receitas e fios:</b> passo a passo e estoque de fios.</li>
-        <li data-en-html="<b>Trending:</b> a weekly search for piece ideas."><b>Em alta:</b> pesquisa semanal de ideias de peças.</li>
+        <li data-en-html="<b>Storefront:</b> a public page where customers pick pieces and message me."><b>Vitrine:</b> página pública onde a cliente escolhe e me chama.</li>
+        <li data-en-html="<b>Portfolio:</b> real photos of the pieces I have made."><b>Portfólio:</b> fotos reais das peças que já fiz.</li>
       </ul>
-      <a class="btn s" href="https://www.instagram.com/noeartes.croche" target="_blank" rel="noopener" data-en="See on Instagram ↗">Ver no Instagram ↗</a>
+      <a class="btn s" href="https://noeartes-croche.web.app" target="_blank" rel="noopener" data-en="See the storefront ↗">Ver a vitrine ↗</a> <a class="btn s" href="https://www.instagram.com/noeartes.croche" target="_blank" rel="noopener" data-en="See on Instagram ↗">Ver no Instagram ↗</a>
     </div>
   </div>
 </section>
@@ -358,6 +359,9 @@ let lang='pt';try{lang=localStorage.getItem('pb-lang')||'pt'}catch(e){}
 const L=x=>x&&typeof x==='object'&&!Array.isArray(x)?(x[lang]||x.pt):x;
 
 const P=[
+ {img:'noe',sc:[{pt:'Vitrine',en:'Storefront'},{pt:'Pedidos',en:'Orders'}],m:{pt:'Publicado · meu negócio',en:'Live · my own business'},t:'Nó e Artes',s:{pt:'Vitrine para as clientes e sistema de gestão do meu ateliê.',en:'Customer storefront and management system for my studio.'},
+  cs:[[{pt:'o problema',en:'the problem'},{pt:'Pedidos, prazos e preços espalhados em conversas.',en:'Orders, deadlines and prices scattered across chats.'}],[{pt:'o que eu fiz',en:'what I did'},{pt:'Login próprio, banco no Firestore com regras de acesso e um aplicativo que abre sem internet.',en:'Own login, a Firestore database with access rules and an app that opens offline.'}],[{pt:'o resultado',en:'the result'},{pt:'No ar: a cliente escolhe as peças na vitrine e eu cuido dos pedidos na área privada.',en:'Live: customers pick pieces on the storefront and I run orders in the private area.'}]],
+  tg:['HTML','CSS','JavaScript','Firebase'],ph:{pt:'A tela de pedidos usa dados de exemplo.',en:'The orders screen uses sample data.'},l:[[{pt:'Abrir o site ↗',en:'Open the site ↗'},'https://noeartes-croche.web.app',1]]},
  {img:'partilha',sc:[{pt:'Campanhas',en:'Campaigns'},{pt:'Início',en:'Home'}],m:{pt:'Publicado · feito sozinha',en:'Live · solo project'},t:'Partilha',s:{pt:'Campanhas de doação de alimentos para ONGs e abrigos.',en:'Food donation campaigns for NGOs and shelters.'},
   cs:[[{pt:'o problema',en:'the problem'},{pt:'As instituições não sabiam o que ia chegar, nem a validade.',en:'Charities never knew what would arrive or when it expired.'}],[{pt:'o que eu fiz',en:'what I did'},{pt:'Banco PostgreSQL, login com Supabase e regras de acesso que separam doador e administrador.',en:'A PostgreSQL database, Supabase login and access rules that separate donors from admins.'}],[{pt:'o resultado',en:'the result'},{pt:'No ar: o doador registra a doação e a coordenação confirma a entrega.',en:'Live: donors log what they give and coordinators confirm each delivery.'}]],
   tg:['React','Vite','Supabase','PostgreSQL','TanStack Query','Vercel'],l:[[{pt:'Abrir o site ↗',en:'Open the site ↗'},'https://partilha-doacoes.vercel.app',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/partilha-doacoes']]},
@@ -365,10 +369,9 @@ const P=[
   cs:[[{pt:'o problema',en:'the problem'},{pt:'Vendas, fiado e estoque anotados no caderno.',en:'Sales, store credit and stock kept in a notebook.'}],[{pt:'o que eu fiz',en:'what I did'},{pt:'Venda com leitor de código de barras, fiado com cobrança no WhatsApp e catálogo online.',en:'Barcode sales, store credit with WhatsApp reminders and an online catalog.'}],[{pt:'o resultado',en:'the result'},{pt:'No ar, com conta para cada cliente e 30 dias grátis.',en:'Live, with an account per customer and a 30-day free trial.'}]],
   tg:['TypeScript','React','TanStack Start','Supabase','PostgreSQL','Cloudflare'],ph:{pt:'Telas da primeira versão, com dados de exemplo.',en:'Screens from the first version, with sample data.'},l:[[{pt:'Abrir o site ↗',en:'Open the site ↗'},'https://sistema-semijoias.pbret.workers.dev',1],[{pt:'Repositório',en:'Repository'},'https://github.com/0-Auria-0/professional-website-refresh']]}];
 const D=[
- {img:'noe',t:'Nó e Artes',stage:{pt:'Já uso todo dia. Falta a vitrine para as clientes.',en:'I use it daily. The customer storefront is next.'},s:{pt:'Pedidos, preços, receitas e fios do meu ateliê. Usa IA para ler as referências das clientes.',en:'Orders, prices, patterns and yarn for my studio. It uses AI to read customer references.'},tg:['HTML','CSS','JavaScript'],n:{pt:'Mostro funcionando na entrevista.',en:'I can demo it live in an interview.'}},
  {svg:1,t:'NutriEscola',stage:{pt:'Primeira etapa entregue. Falta validar com a escola.',en:'First stage delivered. School validation is next.'},s:{pt:'Módulo Cantina de um sistema escolar, feito em equipe na faculdade. Fui a Scrum Master.',en:'Cafeteria module of a school system, built as a team in college. I was the Scrum Master.'},tg:['Scrum',{pt:'Requisitos',en:'Requirements'},{pt:'Trabalho em equipe',en:'Teamwork'}]}];
 const R=[[{pt:'Agenda de contatos',en:'Contact book'},{pt:'C#, Windows Forms e MySQL',en:'C#, Windows Forms and MySQL'},'AgendaWF'],[{pt:'Cadastro de veículos',en:'Vehicle registry'},{pt:'Camadas Model, BLL e DAL',en:'Model, BLL and DAL layers'},'Trabalho'],[{pt:'Cadastro de pessoas',en:'People registry'},{pt:'CRUD em C# com MySQL',en:'C# CRUD with MySQL'},'Aula09'],[{pt:'Exercícios de lógica',en:'Logic exercises'},{pt:'Algoritmos em C#',en:'Algorithms in C#'},'exercicios-faculdade']];
-const ST=[['w1',{pt:'Uso no dia a dia',en:'Daily use'},{pt:'Estão nos sistemas que já publiquei.',en:'In the systems I have already shipped.'},[['react','React'],['typescript','TypeScript'],['javascript','JavaScript'],['postgresql','SQL'],['supabase','Supabase'],['html5','HTML'],['css3','CSS']]],
+const ST=[['w1',{pt:'Uso no dia a dia',en:'Daily use'},{pt:'Estão nos sistemas que já publiquei.',en:'In the systems I have already shipped.'},[['react','React'],['typescript','TypeScript'],['javascript','JavaScript'],['postgresql','SQL'],['supabase','Supabase'],['firebase','Firebase'],['html5','HTML'],['css3','CSS']]],
  ['w2',{pt:'Já usei em projeto',en:'Used in projects'},{pt:'Na faculdade e em projetos menores.',en:'In college and smaller projects.'},[['nodejs','Node.js'],['express','Express'],['openapi','APIs REST'],['csharp','C#'],['dotnetcore','.NET'],['mysql','MySQL'],['vitejs','Vite'],['tailwindcss','Tailwind CSS']]],
  ['w3',{pt:'Ferramentas e publicação',en:'Tools and deploy'},{pt:'Para versionar e colocar no ar.',en:'Versioning and shipping.'},[['git','Git'],['github','GitHub'],['vercel','Vercel'],['cloudflare','Cloudflare']]],
  ['w4',{pt:'Escritório e pessoas',en:'Office and people'},{pt:'Do trabalho no comércio e dos cursos.',en:'From retail work and courses.'},null]];
